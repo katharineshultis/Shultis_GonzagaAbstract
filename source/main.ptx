@@ -13,27 +13,27 @@
 
     <!-- Include chapters -->
     <xi:include href="./ch-Operations.ptx"/>
-    <xi:include href="./ch-WhatIsAField.ptx" />
-    <xi:include href="./ch-WhatIsARing.ptx" />
-    <xi:include href="./ch-SpecialRingElements.ptx" />
-    <xi:include href="./ch-Subrings.ptx" />
-    <xi:include href="./ch-Ideals.ptx" />
-    <xi:include href="./ch-QuotientRings.ptx" />
-    <xi:include href="./ch-RingHomomorphisms.ptx" />
-    <xi:include href="./ch-RingIsomorphismTheorems.ptx" />
-    <xi:include href="./ch-TheIntegers.ptx" />
-    <xi:include href="./ch-WhatIsAGroup.ptx" />
-    <xi:include href="./ch-Subgroups.ptx" />
-    <!-- <xi:include href="./ch-NormalSubgroups.ptx" /> -->
-    <!-- <xi:include href="./ch-QuotientGroups.ptx" /> -->
-    <!-- <xi:include href="./ch-GroupHomomorphisms.ptx" /> -->
-    <!-- <xi:include href="./ch-GroupIsomorphismTheorems.ptx" /> -->
-    <!-- <xi:include href="./ch-TheGroupSn.ptx" /> -->
-    <!-- <xi:include href="./ch-Monoids.ptx" /> -->
-    <!-- <xi:include href="./ch-Semigroups.ptx" /> -->
-    <!-- <xi:include href="./ch-Modules.ptx" /> -->
-    <!-- <xi:include href="./ch-Submodules.ptx" /> -->
-    <!-- <xi:include href="./ch-ModuleHomandQuotient.ptx" /> -->
+    <!-- <xi:include href="./ch-WhatIsAField.ptx" /> -->
+    <!-- <xi:include href="./ch-WhatIsARing.ptx" /> -->
+    <!-- <xi:include href="./ch-SpecialRingElements.ptx" /> -->
+    <!-- <xi:include href="./ch-Subrings.ptx" /> -->
+    <!-- <xi:include href="./ch-Ideals.ptx" /> -->
+    <!-- <xi:include href="./ch-QuotientRings.ptx" /> -->
+    <!-- <xi:include href="./ch-RingHomomorphisms.ptx" /> -->
+    <!-- <xi:include href="./ch-RingIsomorphismTheorems.ptx" /> -->
+    <!-- <xi:include href="./ch-TheIntegers.ptx" /> -->
+    <!-- <xi:include href="./ch-WhatIsAGroup.ptx" /> -->
+    <!-- <xi:include href="./ch-Subgroups.ptx" /> -->
+    <!-- <!-- <xi:include href="./ch-NormalSubgroups.ptx" /> --> -->
+    <!-- <!-- <xi:include href="./ch-QuotientGroups.ptx" /> --> -->
+    <!-- <!-- <xi:include href="./ch-GroupHomomorphisms.ptx" /> --> -->
+    <!-- <!-- <xi:include href="./ch-GroupIsomorphismTheorems.ptx" /> --> -->
+    <!-- <!-- <xi:include href="./ch-TheGroupSn.ptx" /> --> -->
+    <!-- <!-- <xi:include href="./ch-Monoids.ptx" /> --> -->
+    <!-- <!-- <xi:include href="./ch-Semigroups.ptx" /> --> -->
+    <!-- <!-- <xi:include href="./ch-Modules.ptx" /> --> -->
+    <!-- <!-- <xi:include href="./ch-Submodules.ptx" /> --> -->
+    <!-- <!-- <xi:include href="./ch-ModuleHomandQuotient.ptx" /> --> -->
 
     <!-- Include backmatter -->
     <xi:include href="./backmatter.ptx" />
