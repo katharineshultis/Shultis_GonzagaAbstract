@@ -6,7 +6,7 @@
 
   <book xml:id="book">
     <title>Abstract Algebra</title>
-    <subtitle>Course textbook for Math 437 and Math 438 at Gonzaga University with Dr. Shultis</subtitle>
+    <subtitle>Course textboooook for Math 437 and Math 438 at Gonzaga University with Dr. Shultis</subtitle>
 
     <!-- Include frontmatter -->
     <xi:include href="./frontmatter.ptx" />
@@ -32,7 +32,7 @@
     <!-- <xi:include href="./ch-Monoids.ptx" /> -->
     <!-- <xi:include href="./ch-Semigroups.ptx" /> -->
     <!-- <xi:include href="./ch-Modules.ptx" /> -->
-    <!-- <xi:include href="./ch-Submodules.ptx" /> -->
+    <xi:include href="./ch-Submodules.ptx" />
     <!-- <xi:include href="./ch-ModuleHomandQuotient.ptx" /> -->
 
     <!-- Include backmatter -->
