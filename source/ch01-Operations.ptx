@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-Operations" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Operations</title><!--Chapter 1-->
+
+  <p>
+     <p>
+              The learning outcomes for this chapter are to...
+              <ul>
+                  <li>
+                      <p>
+                          ...state the definition of an operation.
+                      </p>
+                  </li>
+     
+                  <li>
+                      <p>
+                          ...give several examples of operations.
+                      </p>
+                  </li>
+     
+                  <li>
+                      <p>
+                          ...know some basic properties of operations and the consequences
+                          of those operations.
+                      </p>
+                  </li>
+              </ul>
+             
+              Let's start with a definition of an operation.
+          </p>
+     
+          <definition xml:id="defn-binop">
+              <statement>
+                  <p>
+                      A <alert>(binary) operation</alert> on a set <m>A</m> is a function
+                      <m>\phi:A\times A\to A</m>.
+                  </p>
+              </statement>
+          </definition>
+      Note that we usually use infix notation for operations. As an example, we write the sum and product of <m>28</m> and <m>17</m> as <m>28+17</m> and <m>28\cdot 17</m> respectively, instead of as <m>+((28,17))</m> or <m>\cdot((28,17))</m>. If nothing else, we do the for former because the latter looks awkward, and who can remember to use four parentheses!? Moreover, for a multiplicative operation, we sometimes even remove the <m>\cdot</m> and simply write <m>ab</m> for the product of <m>a</m> and <m>b</m>.
+      </p>
+
+      <example xml:id="eg-firstop">
+            <statement>
+                <p>
+                    You're already comfortable with the operations of addition and multiplication on <m>\R</m> (and note that this includes <m>\N</m>, <m>\Z</m>, and <m>\Q</m> as subsets).
+                    You may also be familiar with these operations on <m>\C</m> (and
+                    note that this includes <m>\R</m> etc).
+                </p>
+            </statement>
+        </example>
+      
+            <question xml:id="qu-closure">
+                <statement>
+                    <p>
+                        Actually...how DO you know that addition and multiplication are
+                        operations on <m>\C</m>?
+                        <m>\Q</m>?
+                        <m>\Z</m>?
+                        <m>\N</m>?
+                        Is it possible that the sum or product of two rational numbers isn't
+                        rational?
+                        What about complex?
+                    </p>
+                </statement>
+            </question>
+      
+            <definition xml:id="defn-asscomm">
+                <statement>
+                    <p>
+                        Consider a set <m>A</m> with an operation, denoted <m>\star</m>.
+                        We say the operation is <alert>associative</alert> if for every
+                        <m>a,b,c\in A</m>, then <m>(a\star b)\star c=a\star(b\star c)</m>.
+                        We say the operation is <alert>commutative</alert> if
+                        <m>a\star b=b\star a</m> for every <m>a,b\in A</m>.
+                    </p>
+                </statement>
+            </definition>
+<example xml:id="eg-asscomm">
+    <statement>
+        <p>
+            You already know that addition and multiplication on <m>\R</m> are
+            both associative and commutative.
+            We should think about why this is though...at least for <m>\N</m>.
+        </p>
+    </statement>
+</example>
+
+<definition xml:id="defn-distprop">
+    <statement>
+        <p>
+            Consider a set <m>A</m> with two operations, which we'll denote here
+            as <m>+</m> and <m>\star</m>.
+            We say that <m>\star</m> <alert>distributes over</alert> <m>+</m> if
+            for every <m>a,b,c\in A</m>, we have
+            <m>a\star(b+c)=a\star b+a\star c</m> and
+            <m>(a+b)\star c=a\star c+b\star c</m>.
+            Some folks will separate these two and call these properties left
+            distributivity and right distributivity (respectively); however, we
+            won't make that distinction in this course.
+        </p>
+    </statement>
+</definition>
+
+<example xml:id="eg-distprop">
+    <statement>
+        <p>
+            You're already comfortable with the fact that multiplication
+            distributes over addition in <m>\R</m>.
+            Again, we should think about why this is though...at least for
+            <m>\N</m>.
+        </p>
+    </statement>
+</example>
+
+<question xml:id="qu-complexdist">
+    <statement>
+        <p>
+            Could someone who has just learned about <m>\C</m> check that
+            multiplication still distributes over addition for this set?
+        </p>
+    </statement>
+</question>
+
+<definition xml:id="defn-idinv">
+    <statement>
+        <p>
+            Consider a set <m>A</m> with an operation we'll denote <m>\star</m>.
+            We say the operation has an <alert>identity</alert> if there is an
+            element <m>e\in A</m> such that <m>e\star a=a\star e=a</m> for every
+            <m>a\in A</m>.
+            If the operation has an identity, it might also be the case that an
+            element, <m>a\in A</m>, has an <alert>inverse</alert>.
+            By this we mean that there is an element <m>a'\in A</m> such that
+            <m>a\star a'=a'\star a=e</m>.
+        </p>
+    </statement>
+</definition>
+
+<question xml:id="qu-idbeforeinv">
+    <statement>
+        <p>
+            Why did we say <q>if the operation has an identity</q> before
+            defining an inverse?
+            Must an operation have an identity for inverses to make sense?
+        </p>
+    </statement>
+</question>
+
+<p>
+    We sometimes write <m>0</m> for an additive identity and <m>1</m> for a
+    multiplicative identity.
+    When an operation is additive, we sometimes write <m>-a</m> for the inverse
+    of <m>a</m> (instead of <m>a'</m>).
+    When the operation is multiplicative, we sometimes write <m>a^{-1}</m> or
+    <m>\frac{1}{a}</m> for the inverse.
+    In <m>\C</m>, this leads to the familiar notation <m>b-a</m> as shorthand
+    for <m>b+(-a)</m> and <m>\frac{b}{a}</m> for <m>b\cdot a^{-1}</m>.
+    If a multiplication operation is associative, and <m>n\in\N</m>, we
+    typically let <m>a^{n}</m> denote the result of multiplying <m>a</m> by
+    itself <m>n</m> times.
+</p>
+
+<example xml:id="eg-idinv">
+    <statement>
+        <p>
+            We know that <m>1\cdot a=a\cdot 1=a</m> and <m>0+a=a+0=a</m> for any
+            <m>a\in\C</m>, so <m>1</m> and <m>0</m> are the multiplicative and
+            additive identities, respectively.
+            What elements in <m>\C</m> have additive inverses?
+            multiplicative inverses?
+        </p>
+    </statement>
+</example>
+
+<fact>
+    <statement>
+        <p>
+            Let <m>X</m> be a set with an operation, <m>\star</m>.
+            If <m>x,y,z\in X</m> and <m>x=y</m>, then <m>x\star z=y\star z</m>.
+        </p>
+    </statement>
+</fact>
+
+<exercises xml:id="exercises-Operations">
+
+<exercise number="1.A">
+    <statement>
+      <p>Complete the missing parts above. 
+        They’re listed below to help you out!
+      </p>
+      <ol marker="(i)">
+        <li>
+          <p>
+            The question posed in <xref ref="qu-closure"/> is actually quite complex (no pun intended).
+                        Explain in words why the sum and product of two natural numbers is a natural
+                        number.
+                        This need not be long; however, it should explain this to someone who has never
+                        seen addition or multiplication before.
+                        <fn>
+                            I expect you'll want to use your elementary school definitions of addition
+                            and multiplication for this.
+                        </fn>
+                        Extend your reasoning to all of the integers,
+                        <fn>
+                            What needs to change to include zero and the negative integers?
+                        </fn>
+                        and then use the definition of <m>\Q</m> to show that addition and
+                        multiplication are actually operations on <m>\Q</m>.
+                        <fn>
+                            Here's a definition of <m>\Q</m> for you.
+                            It is the set
+                            <m>\left\{\frac{a}{b}\mid a,b\in\Z, b\neq 0,\text{and }a,b\text{ have no common factors}\right\}</m>
+                            we could also say <m>\Q=\left\{\frac{a}{b}\mid a,b\in\Z, b\neq 0\right\}</m>
+                            together with the equivalence relation <m>\frac{a}{b}=\frac{ca}{cb}</m> for
+                            all <m>c\in\Z-\{0\}</m>.
+                        </fn>
+                        For a formal definition of <m>\R</m> and <m>\C</m> you'll need to take an
+                        analysis course (Math 413/414/417 at GU).
+                        I suspect you believe me though when I say that the sum and product of two
+                        real/complex numbers is again real/complex.
+          </p>
+        </li>
+        <li>
+          <p>
+            From <xref ref="eg-asscomm"/> explain why addition and multiplication on <m>\N</m> are associative and
+                        commutative operations.
+                        This need not be long; however, it should be thorough, meaning that it should
+                        explain this to someone who has never seen addition and multiplication before.
+          </p>
+        </li>
+        <li>
+          <p>
+            From <xref ref="eg-distprop"/> explain why multiplication distributes over addition on <m>\N</m>.
+                        Again, this need not be long, but should explain this idea to someone who had
+                        never seen addition and multiplication before.
+          </p>
+        </li>
+        <li>
+          <p>
+            From <xref ref="qu-complexdist"/> check that multiplication distributes over addition on <m>\C</m>.
+                        In other words, if <m>a=a_{1}+a_{2}i</m> and <m>b=b_{1}+b_{2}i</m> and
+                        <m>c=c_{1}+c_{2}i</m>, is it true that <m>a(b+c)=ab+ac</m>?
+          </p>
+        </li>
+        <li>
+          <p>
+            Answer both questions asked in <xref ref="qu-idbeforeinv"/>: Why did I say ``if the operation has an identity'' before defining an inverse? Must an operation have an identity for inverses to make sense?
+          </p>
+        </li>
+        <li>
+          <p>
+            Answer the questions from <xref ref="eg-idinv"/>: Which elements in <m>\C</m> have additive inverses, and which have
+                        multiplicative inverses?
+          </p>
+        </li>
+      </ol>
+    </statement>
+</exercise>
+<exercise number="1.B" xml:id="ex-operationsexamples">
+    <statement>
+        <!--B Basic Properties-->
+                <p>
+                    Here are some (non-)examples of operations.
+                    For each, explain
+                    briefly<fn>When I indicate that you should explain briefly, you need not include a complete or formal proof. A short and clear justification will suffice.</fn>
+                    why it is or is not an operation.
+                    If it is an operation, determine whether or not if it satisfies the
+                    properties listed.
+                    When <q>inverses</q> is listed, you should identify which elements have
+                    inverses.
+                    Make sure to prove your answers.
+                </p>
+                <p>
+                    <ol marker="(i)">
+                        <li>
+                            <p>
+                                Addition on the set <m>\Q</m>.
+                                Identity, inverses.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                Division on the set <m>\Q</m>.
+                                Associativity, identity, inverses.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                Subtraction on the set <m>\Z</m>.
+                                Associativity, identity.
+                            </p>
+                        </li>
+
+                        <li>
+                            <p>
+                                The set of two-by-two matrices with entries in <m>\R</m>
+                                together with two operations: matrix addition and
+                                multiplication.
+                                Distributive.<fn>If you haven't seen these operations before, ask!</fn>
+                            </p>
+                        </li>
+                        <li xml:id="ex-nonaboperation">
+                            The set <m>\{a,b,c,d,e,f\}</m> together with the possible operation <m>\star</m>
+                            is given in the table below.
+                            The entry in the row labeled <m>a</m> and column labeled <m>c</m> indicates that
+                            <m>a\star c=f</m>, whereas the entry in the row labeled <m>c</m> and column
+                            labeled <m>a</m> indicates that <m>c\star a=d</m>.
+                            Commutative, identity, inverses.
+                            <fn>
+                                Notice that you probably don't want to check this is associative - how many
+                                things to check would there be?
+                            </fn>
+    
+                            <blockquote>
+                                <tabular>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center"/>
+                                    <row bottom="minor">
+                                        <cell><m>\star</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>f</m></cell>
+                                    </row>
+    
+                                    <row bottom="minor">
+                                        <cell><m>a</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>f</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>c</m></cell>
+                                    </row>
+    
+                                    <row bottom="minor">
+                                        <cell><m>b</m></cell>
+                                        <cell><m>f</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>a</m></cell>
+                                    </row>
+    
+                                    <row bottom="minor">
+                                        <cell><m>c</m></cell>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>f</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>b</m></cell>
+                                    </row>
+    
+                                    <row bottom="minor">
+                                        <cell><m>d</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>f</m></cell>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>e</m></cell>
+                                    </row>
+    
+                                    <row bottom="minor">
+                                        <cell><m>e</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>f</m></cell>
+                                    </row>
+    
+                                    <row>
+                                        <cell><m>f</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>f</m></cell>
+                                        <cell><m>d</m></cell>
+                                    </row>
+                                </tabular>
+                            </blockquote>
+                        </li>
+                    </ol>
+                    
+                </p>
+    </statement>
+    
+</exercise>
+<exercise number="1.C">
+    <statement>
+        In <xref ref="defn-idinv"/> we insisted that an identity element commute with every other element, and
+                    that an element commutes with its inverse.
+                    Is that part of the definition for the identity and inverse necessary?
+                    Also, are these elements unique?
+                    The more precise phrasing in problems C, D, and E should help your
+                    exploration of these questions.
+                    <ol marker="(i)">
+                        <li>
+                            <p>
+                                Given a set <m>A</m> and operation <m>\ast</m>, if we knew that
+                                there was an element <m>e\in A</m> such that <m>e\ast a=a</m>
+                                for every <m>a\in A</m>, would we necessarily know that
+                                <m>a\ast e=a</m> for every <m>a\in A</m> as well?
+                            </p>
+                        </li>
+        
+                        <li>
+                            <p>
+                                What about the similar question for
+                                inverses?<fn xml:id="ftnote-vague">This is intentionally a bit vague. Your first task here is to write the question in a concrete way so that you can answer it!</fn>
+                            </p>
+                        </li>
+                    </ol>
+                
+    </statement>
+</exercise>
+<exercise number="1.D">
+    <statement>
+        In <xref ref="defn-idinv"/> we insisted that an identity element commute with every other element, and that an element commutes with its inverse.
+            Is that part of the definition for the identity and inverse necessary?
+            Also, are these elements unique?
+            The more precise phrasing in problems C, D, and E should help your
+            exploration of these questions.
+            <ol marker="(i)">
+                <li>
+                    <p>
+                        Given a set <m>A</m> and operation <m>\ast</m>, if we knew that
+                        there were elements <m>e,e'\in A</m> such that
+                        <m>e\ast a=a\ast e=a</m> and <m>e'\ast a=a\ast e'=a</m> for
+                        every <m>a\in A</m>, would we necessarily know that <m>e=e'</m>
+                        as well?
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        What about the similar question for
+                        inverses? See <xref ref="ftnote-vague"/>.
+                    </p>
+                </li>
+            </ol>
+        
+    </statement>
+</exercise>
+<exercise number="1.E">
+    <statement>
+        The table in <xref ref="ex-nonaboperation"/> is called a Cayley table.
+                    It is a concise way of listing what the operation does on all ordered pairs.
+                    While such a table is impractical for operations on large sets, they're very
+                    useful tools for operations on smaller sets.
+                    For the finite sets <m>A=\{a,e\}</m> and <m>B=\{a,b,e\}</m> create all
+                    possible Cayley tables for an operation that is associative, commutative,
+                    has <m>e</m> as an identity, and for which every element has an inverse.
+                    How do you know when you've got an exhaustive list? <fn xml:id="ftnote-cayleytables"> <em>Hint: It may help to put your identity element in the first row and column. It may also help to think about what the properties tell you about how the table MUST look. When checking for associativity (which is probably your last property to ensure your tables have), you'll need to determine how many things you need to check - try to make the list shorter by using the other properties.</em> </fn>
+                
+    </statement>
+</exercise>
+<exercise number="1.F">
+    <statement>
+        For the finite sets <m>C=\{a,b,c,e\}</m> create all possible Cayley tables
+        for an operation that is associative, commutative, has <m>e</m> as an
+        identity,, and for which every element has an inverse.
+        How do you know when you've got an exhaustive list? See <xref ref="ftnote-cayleytables"/>.
+    </statement>
+</exercise>
+<exercise number="1.G">
+    <statement>
+        <p>
+                    If we have two functions <m>f:A\to B</m> and <m>g:C\to D</m> we can make a
+                    function <m>(A\times C)\to (B\times D)</m> that sends
+                    <m>(a,c)\in A\times C</m> to <m>(f(a),g(c))\in B\times D</m>.
+                    We call this function <m>f\times g</m>.
+                    If <m>\phi:A\times A\to A</m> is an operation, the statement
+                    <q> <m>\phi</m> is associative</q> can be rephrased as a statement about two
+                    different functions
+                    <md>
+                        A\times A\times A\to A.
+                    </md>
+                    Give this restatement and explain why it is equivalent.
+                </p>
+    </statement>
+</exercise>
+
+
+</exercises>
+
+
+
+</chapter>

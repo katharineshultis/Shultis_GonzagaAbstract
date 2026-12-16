@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-WhatIsAField" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>What is a Field?</title><!--Chapter 2-->
+
+<p>
+  The learning outcomes for this chapter are to...
+  <p>
+    <ul>
+      <li>
+        <p>
+          ...state the definition of a field.
+        </p>
+      </li>
+      <li>
+          <p>
+              ...give several examples of fields.
+          </p>
+      </li>
+    </ul>
+</p>
+</p>
+
+<p>
+    Let's jump right into the definition of a field, since that's our main goal
+    of the chapter!
+</p>
+
+<definition xml:id="defn-field">
+    <statement>
+        <p>
+            A <alert>field</alert> is a set, <m>F</m>, together with two
+            operations, <m>+</m>, and <m>\cdot</m>, typically called addition
+            and multiplication respectively, such that:
+            <dl>
+                <li>
+                    <title>(Ass)</title>
+
+                    <p>
+                        Both operations are associative.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Com)</title>
+
+                    <p>
+                        Both operations are commutative.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Dist)</title>
+
+                    <p>
+                        Multiplication distributes over addition.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Id)</title>
+
+                    <p>
+                        Both operations have identity elements, denoted <m>0</m>
+                        and <m>1</m> for addition and multiplication,
+                        respectively.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Inv)</title>
+
+                    <p>
+                        Every element has an inverse with respect to addition,
+                        and every element other than <m>0</m> has an inverse
+                        with respect to multiplication.
+                    </p>
+                </li>
+            </dl>
+            Such a field is denoted <m>(F,+,\cdot)</m>, although <m>F</m>
+            suffices when the operations are clear.
+        </p>
+    </statement>
+</definition>
+
+<remark>
+    <p>
+        Basically, we can do anything we want!
+        So it's easier to remember that you can do what you want rather than
+        trying to memorize the full list.
+        The only thing missing is the possibility of having a multiplicative
+        inverse for <m>0</m>.
+        Why is that?
+    </p>
+</remark>
+
+<example xml:id="eg-field">
+    <statement>
+        <p>
+            Have we already shown that <m>\C</m> is a field?
+            Which of <m>\R</m>, <m>\Q</m>, <m>\Z</m>, and <m>\N</m> are
+            fields?
+        </p>
+    </statement>
+</example>
+
+<example xml:id="eg-trivialfield">
+    <statement>
+        <p>
+            The set <m>\{0\}</m> together with the operations defined the only
+            way they can be, is a field.
+            Fill in the details for yourself!
+        </p>
+    </statement>
+</example>
+
+<example xml:id="eg-Zmod2">
+    <statement>
+        <p>
+            Let <m>\mathcal{E}</m> denote the set of even integers and
+            <m>\mathcal{O}</m> denote the set of odd integers.
+            We know that the sum of two even integers is even, the sum of two
+            odd integers is even, and the sum of an even integer and an odd
+            integer is odd.
+            Letting <m>F=\{\mathcal{E},\mathcal{O}\}</m>, then we might want to
+            define an operation <m>+</m> on <m>F</m> via:
+            <m>\mathcal{E}+\mathcal{E}=\mathcal{E}</m>,
+            <m>\mathcal{E}+\mathcal{O}=\mathcal{O}</m>,
+            <m>\mathcal{O}+\mathcal{E}=\mathcal{O}</m>, and
+            <m>\mathcal{O}+\mathcal{O}=\mathcal{E}</m>.
+            We also know that that the product of two integers is only odd when
+            both integers are odd.
+            We hence might want to define a second operation <m>\cdot</m> on
+            <m>F</m> via: <m>\mathcal{E}\cdot\mathcal{E}=\mathcal{E}</m>,
+            <m>\mathcal{E}\cdot\mathcal{O}=\mathcal{E}</m>,
+            <m>\mathcal{O}\cdot\mathcal{E}=\mathcal{E}</m>, and
+            <m>\mathcal{O}\cdot\mathcal{O}=\mathcal{O}</m>.
+            With these operations, we can check that <m>F</m> is a field!
+            Indeed, we can check all the axioms:
+            <dl>
+                <li>
+                    <title>(Com)</title>
+
+                    <p>
+                        Both operations are commutative.
+                        This is clear since for <m>a,b\in F</m> to be distinct,
+                        it must be the case that <m>a=\mathcal{E}</m> and
+                        <m>b=\mathcal{O}</m> (or visa versa).
+                        Then <m>a+b=b+a=\mathcal{O}</m> and
+                        <m>a\cdot b=b\cdot a=\mathcal{E}</m> by definition.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Ass)</title>
+
+                    <p>
+                        Both operations are associative.
+                        In order to show this, we should go through the
+                        possibilities.
+                        For addition, we consider the various cases, noting that
+                        we only care how many of each of <m>\mathcal{E}</m> and
+                        <m>\mathcal{O}</m> we have since we already know the
+                        operation is commutative.
+                        <ul>
+                            <li>
+                                <p>
+                                    <m>\mathcal{E}+(\mathcal{E}+\mathcal{E})=\mathcal{E}+\mathcal{E}=(\mathcal{E}+\mathcal{E})+\mathcal{E}</m>
+                                </p>
+                            </li>
+
+                            <li>
+                                <p>
+                                    <m>\mathcal{E}+(\mathcal{E}+\mathcal{O})=\mathcal{E}+\mathcal{O}=(\mathcal{E}+\mathcal{E})+\mathcal{O}</m>
+                                </p>
+                            </li>
+
+                            <li>
+                                <p>
+                                    <m>\mathcal{E}+(\mathcal{O}+\mathcal{O})=\mathcal{E}+\mathcal{E}=\mathcal{E}=\mathcal{O}+\mathcal{O}=(\mathcal{E}+\mathcal{O})+\mathcal{O}</m>
+                                </p>
+                            </li>
+
+                            <li>
+                                <p>
+                                    <m>\mathcal{O}+(\mathcal{O}+\mathcal{O})=\mathcal{O}+\mathcal{E}=\mathcal{O}=\mathcal{E}+\mathcal{O}=(\mathcal{O}+\mathcal{O})+\mathcal{O}</m>
+                                </p>
+                            </li>
+                        </ul>
+                        Note that if we have a different ordering of the second
+                        item above, say we're attempting to show that
+                        <m>\mathcal{O}+(\mathcal{E}+\mathcal{E})=(\mathcal{O}+\mathcal{E})+\mathcal{E}</m>,
+                        then we can do this from what we have already as
+                        follows:
+                        <md alignment="align">
+                            <mrow>\mathcal{O}+(\mathcal{E}+\mathcal{E})&amp;=(\mathcal{E}+\mathcal{E})+\mathcal{O}&amp;\text{by commutativity}</mrow>
+                            <mrow>&amp;=\mathcal{E}+(\mathcal{E}+\mathcal{O})&amp;\text{by the second line above}</mrow>
+                            <mrow>&amp;=(\mathcal{E}+\mathcal{O})+\mathcal{E}&amp;\text{by commutativity}</mrow>
+                            <mrow>&amp;=(\mathcal{O}+\mathcal{E})+\mathcal{E}&amp;\text{by commutativity}.</mrow>
+                        </md>
+                        We now consider multiplication and its associativity.
+                        Let <m>a,b,c\in F</m>.
+                        If at least one of <m>a,b,c</m> is <m>\mathcal{E}</m>,
+                        then <m>a\cdot(b\cdot c)</m> and
+                        <m>(a\cdot b)\cdot c</m> are both <m>\mathcal{E}</m>.
+                        And in the case that each of <m>a,b,c</m> is
+                        <m>\mathcal{O}</m>, we know that both products are also
+                        <m>\mathcal{O}</m>.
+                        Hence <m>a\cdot(b\cdot c)=(a\cdot b)\cdot c</m> for all
+                        <m>a,b,c\in F</m>.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Dist)</title>
+
+                    <p>
+                        Multiplication distributes over addition.
+                        Again, we know that multiplication and addition are
+                        commutative, so there are fewer things to check.
+                        In particular, we only need to show that
+                        <m>a\cdot(b+c)=a\cdot b+a\cdot c</m> and need not also
+                        show that
+                        <m>(a+b)\cdot c=a\cdot c+b\cdot c</m>.<fn>If this isn't clear to you, you should go through showing right distributivity for yourself and/or ask for clarification.</fn>
+                        For any <m>a,b\in F</m> we have
+                        <m>\mathcal{E}\cdot(a+b)=\mathcal{E}</m> and
+                        <m>\mathcal{E}\cdot a+\mathcal{E}\cdot b=\mathcal{E}+\mathcal{E}=\mathcal{E}</m>,
+                        so we only need to check the cases where we have
+                        <m>\mathcal{O}\cdot(a+b)</m> as the left hand side.
+                        <ul>
+                            <li>
+                                <p>
+                                    <m>\mathcal{O}\cdot(\mathcal{E}+\mathcal{E})=\mathcal{O}\cdot\mathcal{E}=\mathcal{E}=\mathcal{E}+\mathcal{E}=\mathcal{O}\cdot\mathcal{E}+\mathcal{O}\cdot\mathcal{E}</m>
+                                </p>
+                            </li>
+
+                            <li>
+                                <p>
+                                    <m>\mathcal{O}\cdot(\mathcal{E}+\mathcal{O})=\mathcal{O}\cdot\mathcal{O}=\mathcal{O}=\mathcal{E}+\mathcal{O}=\mathcal{O}\cdot\mathcal{E}+\mathcal{O}\cdot\mathcal{O}</m>
+                                </p>
+                            </li>
+
+                            <li>
+                                <p>
+                                    <m>\mathcal{O}\cdot(\mathcal{O}+\mathcal{O})=\mathcal{O}\cdot\mathcal{E}=\mathcal{E}=\mathcal{O}+\mathcal{O}=\mathcal{O}\cdot\mathcal{O}+\mathcal{O}\cdot\mathcal{O}</m>
+                                </p>
+                            </li>
+                        </ul>
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Id)</title>
+
+                    <p>
+                        Both operations have identity elements since
+                        <m>\mathcal{E}+a=a</m> for every <m>a\in F</m> and
+                        <m>\mathcal{O}\cdot a=a</m> for every <m>a\in F</m>.
+                        Note here that the choices for <m>a\in F</m> are
+                        <m>\mathcal{O}</m> and <m>\mathcal{E}</m> and that we no
+                        longer need to show commutativity as we've shown both
+                        operations are commutative.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Inv)</title>
+
+                    <p>
+                        Every element is its own additive inverse since
+                        <m>\mathcal{E}+\mathcal{E}=\mathcal{E}=\mathcal{O}+\mathcal{O}</m>.
+                        Also, the only nonzero element is <m>\mathcal{O}</m> and
+                        as it's the multiplicative identity, it is its own
+                        multiplicative inverse.
+                    </p>
+                </li>
+            </dl>
+            There are many standard notations for this field.
+            In this course, we'll typically use either <m>\Z_{2}</m> or
+            <m>\Z/2\Z</m>.
+            We'll come back to both the notation and similar fields soon!
+        </p>
+    </statement>
+</example>
+
+<exercises xml:id="exercises-Fields">
+
+<exercise number="1.A">
+    <statement>
+      <p>
+                Complete the missing parts above.
+                They're listed below to help you out!
+                <ol>
+                    <li>
+                        <p>
+                            What would happen if you had a field <m>F</m> and <m>0</m>, i.e.
+                            the additive identity, had a multiplicative inverse?
+                            You may use the first part of problem <xref ref="ex-fieldzds"/>
+                            without proof as long as you do that problem later in your
+                            portfolio; otherwise, you should include a proof here.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Determine which of <m>\C</m>, <m>\Q</m>, <m>\Z</m>, and
+                            <m>\N</m> are fields.
+                            Note that some properties<fn>Which ones?</fn> are inherited from
+                            <m>\R</m> and others you'll need to check are satisfied.
+                            You may assume (without proof) that <m>\R</m> is a field.
+                            You showed that addition and multiplication are operations on
+                            <m>\Q</m>, <m>\Z</m>, and <m>\N</m> in <xref ref="ch-Operations"/>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Show that the <q>field</q> given in <xref ref="eg-trivialfield"/> is actually a field.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="1.B" xml:id="ex-2B">
+    <statement>
+      <p>
+                Here are some (non-)examples of fields.
+                Show that each is a field (or is not a
+                field).<fn> <em>Hint: To show a set with two operations is not a field, you only need to show ONE of the properties fails.</em> </fn>
+                <ol>
+                    <li>
+                        <p>
+                            The set <m>\Q</m> together with typical addition, and a
+                            multiplication defined by <m>a\ast b=(a+b)(a+b)</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            The set of two by two matrices with entries in <m>\R</m>
+                            together with typical matrix addition and multiplication.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            The set of two by two matrices with entries in <m>\R</m> with
+                            nonzero determinant, together with typical matrix addition and
+                            multiplication.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            The set of two by two matrices with entries in <m>\R</m> with
+                            determinant 1, together with typical matrix addition and
+                            multiplication.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="1.C" xml:id="ex-Zmod-p">
+    <statement>
+      <p>
+                In <xref ref="eg-Zmod2"/>, We promised you more about the field
+                <m>\Z_{2}</m> soon.
+                Here's a start.
+                You'll have to wait longer for the explanation of the <m>\Z/2\Z</m>
+                notation.
+                This exercise simply generalizes the field and possibly leads you to pose
+                new and interesting questions about the field, including why we use this
+                notation instead of something simpler (the <m>\Z</m> appears twice, for
+                Pete's sake!)
+                <ol>
+                    <li>
+                        <p>
+                            Let <m>p\geq 2</m> be a prime integer and define a relation
+                            <m>\equiv_{p}</m> on <m>\Z</m> by <m>a\equiv_{p} b</m> if and
+                            only if <m>p\mid a-b</m>.
+                            This is an equivalence relation, and hence partitions the set
+                            <m>\Z</m>.
+                            Remind yourself of the meanings of these words and for each
+                            integer <m>p\geq 2</m>, identify how many equivalence classes
+                            there will be for the relation <m>\equiv_{p}</m>.
+                            When <m>p</m> is clear, you'll presumably want to just use the
+                            notation <m>\equiv</m> for this relation.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            You should have found that there will be <m>p</m> equivalence
+                            classes for the relation <m>\equiv_{p}</m>.
+                            In fact, you should recognize that you can describe the elements
+                            in a given equivalence class as all having the same remainder
+                            when dividing by <m>p</m>.
+                            Make sure you understand this step before moving on as we'll use
+                            the classes <m>[0],[1],\ldots,[p-1]</m> as our field elements in
+                            the next
+                            step.<fn>The notation <m>[a]</m> is easier to type for an equivalence class than <m>\overline{a}</m>. However, both are commonly used, and <m>\overline{a}</m> may be easier to handwrite. Which you use is your call!</fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Let <m>\Z_{p}</m> denote the set of equivalence classes under
+                            the equivalence relation <m>\equiv_{p}</m>.
+                            That is, let <m>\Z_{p}=\{[0],[1],\ldots,[p-1]\}</m> and define
+                            the operations <m>+</m> and <m>\cdot</m> on <m>\Z_{p}</m> via
+                            <m>[a]+[b]=[a+b]</m> and <m>[a]\cdot[b]=[ab]</m> respectively.
+                            Show that with these operations, <m>\Z_{p}</m> is a field.
+                            To show this is a field, we must show several things:
+                            <ol>
+                              <li>
+                                  <p>
+                                      the operations are
+                                      well-defined,<fn>meaning that if <m>[a]=[a']</m> and <m>[b]=[b']</m> for some <m>a,a',b,b'\in\Z</m>, then <m>[a]+[b]=[a']+[b']</m> and <m>[a][b]=[a'][b']</m>. As a hint here, think about how you would show that <m>a+b\equiv_{p}a'+b'</m> and <m>ab\equiv_{p}a'b'</m> and note that you'll need to use the fact that <m>a\equiv_{p}a'</m> and <m>b\equiv_{p}b'</m>.</fn>
+                                  </p>
+                              </li>
+
+                              <li>
+                                  <p>
+                                      the operations are associative,
+                                  </p>
+                              </li>
+
+                              <li>
+                                  <p>
+                                      the operations are commutative,
+                                  </p>
+                              </li>
+
+                              <li>
+                                  <p>
+                                      the distributive law holds,
+                                  </p>
+                              </li>
+
+                              <li>
+                                  <p>
+                                      both operations have an identity,
+                                  </p>
+                              </li>
+
+                              <li>
+                                  <p>
+                                      every element has an additive inverse.
+                                  </p>
+                              </li>
+                          </ol>
+                            We also need to show that every nonzero element has a
+                            multiplicative inverse; however, that's outside the scope of
+                            what we can do today.
+                            Let's plan to come back to that thought later!
+                            For now, 
+                            please simply find the inverses of the nonzero elements
+                            for <m>\Z_{p}</m> for <m>p=2,3,5,7</m>.
+                            It may help throughout to notice that you need not use the same
+                            representative of the class throughout.
+                            Indeed, <m>[0]=[np]</m> for all <m>n\in\Z</m> and <m>0</m> is
+                            not always the most convenient choice of representative.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Why was there the extra step of showing the operation was
+                            well-defined in the previous part?
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="1.D" xml:id="ex-fieldzds">
+    <statement>
+      <p>
+                We all <q>know</q> that <q>zero times anything is zero</q>.
+                This exercise explores why that is.
+                <ol>
+                    <li>
+                        <p>
+                            Let <m>(F,+,\cdot)</m> be a field whose additive identity is
+                            denoted <m>0</m>.
+                            Prove that <m>a\cdot 0=0\cdot a=0</m> for every <m>a\in A</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Which properties of a field did you use in your proof?
+                            Another way to phrase this is: Which properties of a field can
+                            you remove and still have that <m>a\cdot 0=0\cdot a=0</m> for
+                            every <m>a\in A</m>?
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="1.E" xml:id="ex-fieldzds2">
+    <statement>
+      <p>
+                We all <q>know</q> that factoring to find the roots of a polynomial works
+                because the product of elements is only zero if one of the factors is zero.
+                This exercise explores why that is, at least in a field.
+                <ol>
+                    <li>
+                        <p>
+                            Let <m>(F,+,\cdot)</m> be a field whose additive identity is
+                            denoted <m>0</m>.
+                            Prove that if <m>a,b\in A</m>, and <m>ab=0</m>, then <m>a</m> or
+                            <m>b</m> must be
+                            <m>0</m>.<fn>Remember that in mathematics the word <q>or</q> is always meant inclusively, so it is entirely possible here that <m>a=b=0</m>.</fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Which properties did you use in your proof?
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+
+</exercises>
+
+</chapter>
