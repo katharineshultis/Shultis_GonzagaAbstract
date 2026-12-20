@@ -200,12 +200,12 @@
     </statement>
 </example>
 
-<example>
+<example  xml:id="ex-def-polyring">
     <statement>
         <p>
             Let <m>S</m> be a ring and let <m>R=S[X]</m> be the set of all
             polynomials with coefficients in
-            <m>S</m>.<fn>It may be helpful here to pretend that <m>S</m> is a ring you're already comfortable with, like <m>\bz</m>, <m>\bq</m>, <m>\br</m>, or <m>\bc</m>. However, the statement and proof will be identical for any ring <m>S</m> you're imagining.</fn>
+            <m>S</m>.<fn>It may be helpful here to pretend that <m>S</m> is a ring you're already comfortable with, like <m>\Z</m>, <m>\Q</m>, <m>\R</m> or <m>\C</m>. However, the statement and proof will be identical for any ring <m>S</m> you're imagining.</fn>
             Are we comfortable adding and multiplying polynomials?
             Good!
             Then with standard addition and multiplication, <m>R</m> is a ring.
@@ -216,7 +216,7 @@
     </statement>
 </example>
 
-<example>
+<example xml:id="ex-def-powerseries">
     <statement>
         <p>
             Let <m>S</m> be a ring and let <m>R=S[[X]]</m> be
@@ -241,22 +241,347 @@
 <exercises xml:id="exercises-Rings">
 <exercise number="3.A">
     <statement>
+      <p>
+                Complete the missing parts above.
+                They're listed below to help you out!
+                Both of the parts <xref ref="ex-polyring"/> and <xref ref="ex-powerseries"/>
+                are optional for your portfolio; however, you'll need to be able to work
+                with these examples in future chapters, so you should spend some time with
+                them.
+            </p>
+            <p>
+                            <ol>
+                                <li>
+                                    <p>
+                                        While <m>\Q</m>, <m>\R</m>, and <m>\C</m> were fields, and
+                                        <m>\Z</m> was not a field, we do have that <m>\Z</m> is a ring
+                                        (with identity).
+                                        However, <m>\N</m> is not a ring.
+                                        What goes wrong with <m>\N</m>; which properties does it fail
+                                        and which does it satisfy?
+                                    </p>
+                                </li>
+            
+                                <li>
+                                    <p>
+                                        Write an arbitrary polynomial in <m>R[X]</m> as
+                                        <m>p(X)=a_{0}+a_{1}X+a_{2}X^{2}+\cdots+a_{n}X^{n}</m> for some
+                                        <m>n\in\N\cup\{0\}</m>.
+                                        With this notation (or preferably with more concise summation
+                                        notation), write down formulas for the sum and product of two
+                                        polynomials.<fn> <em>Hint: It may help to first assume both polynomials are of the same degree, and then deal with the possibility that they have different degrees. Please note that two arbitrary polynomials need not have the same degree!</em> </fn>
+                                    </p>
+                                </li>
+            
+                                <li xml:id="ex-polyring">
+                                    <p> 
+                                        (Optional!) Show that with the standard polynomial addition and
+                                        multiplication, <m>S[X]</m> as defined in <xref ref="ex-def-polyring"/> is a ring and that <m>S[X]</m> is
+                                        commutative or has an identity when <m>S</m> has those
+                                        properties.
+                                    </p>
+                                </li>
+            
+                                <li xml:id="ex-powerseries">
+                                    <p>
+                                        (Optional!) Show that with the standard power series addition
+                                        and multiplication, <m>S[[X]]</m>  as defined in <xref ref="ex-def-powerseries"/> is a ring and
+                                        that <m>S[[ X]]</m> is commutative or has an
+                                        identity when <m>S</m> has those properties.
+                                    </p>
+                                </li>
+                            </ol>
+                        </p>
     </statement>
 </exercise>
 <exercise number="3.B">
     <statement>
+      <p>
+                Here are some (non-)examples of rings.
+                Show that each is (or is not) a ring.
+                For those that are rings, identify whether or not they are 
+                (a) rings with identity,
+                (b)commutative rings, and
+                (c) division rings.
+        </p>
+        <p>
+          Part <xref ref="ex-matrixring"/> is optional.
+        </p>
+        <p>
+                    <ol>
+                        <li>
+                            <p>
+                                The set <m>\Q</m> together with typical addition and
+                                multiplication defined by <m>a\ast b=(a+b)\cdot(a+b)</m>.
+                            </p>
+                        </li>
+        
+                        <li xml:id="ex-matrixring">
+                            <p>
+                                The set of two by two matrices with entries in <m>\R</m>
+                                together with typical matrix addition and
+                                multiplication.<fn>We saw these operations in <xref ref="ex-2B"/>.</fn>
+                            </p>
+                        </li>
+        
+                        <li>
+                            <p>
+                                The set of two by two matrices with entries in <m>\R</m> with
+                                nonzero determinant, together with typical matrix addition and
+                                multiplication.
+                            </p>
+                        </li>
+        
+                        <li>
+                            <p>
+                                The set of two by two matrices with entries in <m>\R</m> with
+                                determinant 1, together with typical matrix addition and
+                                multiplication.
+                            </p>
+                        </li>
+        
+                        <li>
+                            <p>
+                                The set of upper triangular two by two matrices with entries in
+                                <m>\R</m>, together with typical matrix addition and
+                                multiplication.<fn>Here upper triangular is meant to mean simply that the lower left entry is zero, so these matrices have the form <m>\left[\begin{array}{cc}a&amp;b\\0&amp;c\end{array}\right]</m> with <m>a,b,c\in\R</m>.</fn>
+                            </p>
+                        </li>
+                    </ol>
+                </p>
     </statement>
 </exercise>
 <exercise number="3.C">
     <statement>
+      <p>
+                Let's generalize problem
+                <xref ref="eg-Zmod2"/>.<fn>If you did problem <xref ref="eg-Zmod2"/> you should only read through this; the details haven't really changed. If you did not do problem <xref ref="eg-Zmod2"/> please do this one!</fn>
+                <ol>
+                    <li>
+                        <p>
+                            Let <m>n\geq 2</m> be an integer and define a relation
+                            <m>\equiv_{n}</m> on <m>\Z</m> by <m>a\equiv_{n} b</m> if and
+                            only if <m>n\mid a-b</m>.
+                            This is an equivalence relation, and hence partitions the set
+                            <m>\Z</m>.
+                            Remind yourself of the meanings of these words and for each
+                            integer <m>n\geq 2</m>, identify how many equivalence classes
+                            there will be for the relation <m>\equiv_{n}</m>.
+                            When <m>n</m> is clear, you'll presumably want to just use the
+                            notation <m>\equiv</m> for this relation.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            You should have found that there will be <m>n</m> equivalence
+                            classes for the relation <m>\equiv_{n}</m>.
+                            In fact, you should recognize that you can describe the elements
+                            in a given equivalence class as all having the same remainder
+                            when dividing by <m>n</m>.
+                            Make sure you understand this step before moving on as we'll use
+                            the classes <m>[0],[1],\ldots,[n-1]</m> as our ring elements in
+                            the next
+                            step.<fn>The notation <m>[a]</m> is easier to type for an equivalence class than <m>\overline{a}</m>. However, both are commonly used, and <m>\overline{a}</m> may be easier to handwrite. Which you use is your call!</fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Let <m>\Z_{n}</m> denote the set <m>\{[0],[1],\ldots,[n-1]\}</m>
+                            and define the operations <m>+</m> and <m>\cdot</m> on
+                            <m>\Z_{n}</m> via <m>[a]+[b]=[a+b]</m> and
+                            <m>[a]\cdot[b]=[ab]</m> respectively.
+                            Show that <m>\Z_{n}</m> is a ring.
+                            To show this is a ring, we must show several things:
+                            <ol>
+                                                            <li>
+                                                                <p>
+                                                                    addition is
+                                                                    associative<fn>Make sure to note in your proof that the work done in the first part shows that your multiplication operation of composition is associative.</fn>,
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    addition is commutative,
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    the distributive law holds,
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    addition has an identity
+                                                                    <fn>I haven't told you what the identity is. Hopefully you have a first guess since you'll need to know what it is to show it works!</fn>,
+                                                                    and
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    every element has an additive inverse.
+                                                                </p>
+                                                            </li>
+                                                        </ol>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Why was there the extra step of showing the operation was
+                            well-defined in the previous part?
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            We know from problem <xref ref="eg-Zmod2"/> that when <m>n</m>
+                            is prime, this forms a field.
+                            What goes wrong when <m>n</m> is not prime?
+                            It may help to look at some small non-prime examples, like
+                            <m>n=4,6,8,10</m>.
+                        </p>
+                    </li>
+                </ol>
+            </p>
     </statement>
 </exercise>
-<exercise number="3.D">
+<exercise number="3.D" xml:id="ex-ringzds">
     <statement>
+      <p>
+                In this exercise we'll explore a feature of the two by two matrices examples
+                a bit more.
+                You should have determined that the set of two by two matrices with entries
+                in <m>\R</m> form a ring under standard matrix addition and multiplication.
+                The typical notation for this ring is <m>M_{2}(\R)</m>.
+                In fact, for any ring <m>R</m>, the ring of <m>n\times n</m> matrices with
+                entries in <m>R</m> is denoted <m>M_{n}(R)</m>.
+                <ol>
+                    <li>
+                        <p>
+                            In problem <xref ref="ex-fieldzds"/> we showed that in a field,
+                            <m>a\cdot0=0\cdot a=0</m>.
+                            Is that true in a ring as well?
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Find two matrices, <m>A</m> and <m>B</m>, none of whose entries
+                            are zero, for which <m>AB=0</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Find two upper triangular matrices, <m>A</m> and <m>B</m>,
+                            neither of which is the zero matrix, for which <m>AB=0</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Can you find two upper triangular matrices, none of whose
+                            entries are zero, for which <m>AB=0</m>?
+                            Make sure to prove your answer.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            In problem <xref ref="ex-fieldzds2"/> we showed that in a field,
+                            if <m>ab=0</m>, then <m>a=0</m> or <m>b=0</m>.
+                            What property of fields allowed us to do
+                            that?<fn> <em>Hint: It's a property we no longer have in these rings.</em> </fn>
+                        </p>
+                    </li>
+                </ol>
+            </p>
     </statement>
 </exercise>
-<exercise number="3.E">
+<exercise number="3.E" xml:id="ex-endrings">
     <statement>
+      <p>
+                We're going to start exploring rings of functions in this exercise.
+                <ol>
+                    <li>
+                        <p>
+                            Show that function composition in general is associative.
+                            That is, for sets <m>A,B,C,D</m> and functions <m>f:A\to B</m>,
+                            <m>g:B\to C</m>, and <m>h:C\to D</m> show that
+                            <m>h\circ(g\circ f)=(h\circ g)\circ f</m>.<fn> <em>Hint: What does it mean when we say two functions are equal?</em> </fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Next, let <m>\Q^{\Q}</m> denote the set of all functions where
+                            <m>\Q</m> is both the domain and codomain.
+                            Show that <m>\Q^{\Q}</m> is a ring under the operations of
+                            function addition and composition.
+                            To show this is a ring, we must show several things:
+                            <ol>
+                                                            <li>
+                                                                <p>
+                                                                    addition is
+                                                                    associative<fn>Make sure to note in your proof that the work done in the first part shows that your multiplication operation of composition is associative.</fn>,
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    addition is commutative,
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    the distributive law holds,
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    addition has an identity
+                                                                    <fn>I haven't told you what the identity is. Hopefully you have a first guess since you'll need to know what it is to show it works!</fn>,
+                                                                    and
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    every element has an additive inverse.
+                                                                </p>
+                                                            </li>
+                                                        </ol>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            One of the things you were supposed to show in the last part may
+                            have been difficult.
+                            Sometimes when it's difficult to show that something is true,
+                            it's because it's actually false.
+                            Give a counter-example to show that sadly,
+                            <m>(\Q^{\Q},+,\circ)</m> is not a ring.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Show that <m>(\Q^{\Q},+,\cdot)</m>, where <m>\cdot</m> is
+                            <q>traditional</q> function multiplication, is a ring.
+                            Salvage as much as you can from part (ii).
+                        </p>
+                    </li>
+                </ol>
+            </p>
     </statement>
 </exercise>
 </exercises>
