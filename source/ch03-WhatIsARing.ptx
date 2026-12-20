@@ -526,39 +526,39 @@
                             function addition and composition.
                             To show this is a ring, we must show several things:
                             <ol>
-                              <li>
-                                  <p>
-                                      addition is
-                                      associative<fn>Make sure to note in your proof that the work done in the first part shows that your multiplication operation of composition is associative.</fn>,
-                                  </p>
-                              </li>
-
-                              <li>
-                                  <p>
-                                      addition is commutative,
-                                  </p>
-                              </li>
-
-                              <li>
-                                  <p>
-                                      the distributive law holds,
-                                  </p>
-                              </li>
-
-                              <li>
-                                  <p>
-                                      addition has an identity
-                                      <fn>I haven't told you what the identity is. Hopefully you have a first guess since you'll need to know what it is to show it works!</fn>,
-                                      and
-                                  </p>
-                              </li>
-
-                              <li>
-                                  <p>
-                                      every element has an additive inverse.
-                                  </p>
-                              </li>
-                          </ol>
+                                                            <li>
+                                                                <p>
+                                                                    addition is
+                                                                    associative<fn>Make sure to note in your proof that the work done in the first part shows that your multiplication operation of composition is associative.</fn>,
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    addition is commutative,
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    the distributive law holds,
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    addition has an identity
+                                                                    <fn>I haven't told you what the identity is. Hopefully you have a first guess since you'll need to know what it is to show it works!</fn>,
+                                                                    and
+                                                                </p>
+                                                            </li>
+                            
+                                                            <li>
+                                                                <p>
+                                                                    every element has an additive inverse.
+                                                                </p>
+                                                            </li>
+                                                        </ol>
                         </p>
                     </li>
       
