@@ -3,7 +3,239 @@
 <chapter xml:id="ch-WhatIsARing" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>What is a Ring?</title><!--Chapter 3-->
 
-  <p>
-     See elsewhere for now. More is coming soon, I promise!
-      </p>
+
+<p>
+    The learning outcomes for this chapter are to...
+    <ul>
+        <li>
+            <p>
+                ...state the definition of a ring.
+            </p>
+        </li>
+
+        <li>
+            <p>
+                ...give several examples of rings.
+            </p>
+        </li>
+
+        <li>
+            <p>
+                ...know some basic properties of rings.
+            </p>
+        </li>
+    </ul>
+</p>
+<p>
+    Let's get going right away with the definition of a ring.
+</p>
+
+<definition xml:id="defn-ring">
+    <statement>
+        <p>
+            A <alert>ring</alert> is a set, <m>R</m>, together with two
+            operations, <m>+</m> and <m>\cdot</m> such that:
+            <dl>
+                <li>
+                    <title>(Ass)</title>
+
+                    <p>
+                        Both operations are associative.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(CA)</title>
+
+                    <p>
+                        Addition is commutative.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Dist)</title>
+
+                    <p>
+                        Multiplication distributes over addition.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(AId)</title>
+
+                    <p>
+                        Addition has an identity, denoted <m>0</m>.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(AInv)</title>
+
+                    <p>
+                        Every element has an additive inverse.
+                    </p>
+                </li>
+            </dl>
+        </p>
+    </statement>
+</definition>
+
+<remark>
+    <p>
+        Some people would argue with this definition of a ring.
+        Most notably, some mathematicians insist that rings have a
+        multiplicative identity, and will call a ring without such an element a
+        rng (that's not a typo!).
+        We've given you this definition as it is the most general one possible;
+        however, you should be aware that some books will use different
+        definitions!
+    </p>
+</remark>
+
+<remark xml:id="rmk-ringsublistfield">
+    <p>
+        Since this list is a <q>sublist</q> of the one for fields, it might be
+        easiest to remember what you <em>aren't</em> allowed to do, rather than
+        the full list: You're not allowed to: assume multiplication is
+        commutative, or that multiplication has an identity (and hence you are
+        DEFINITELY not allowed to assume elements have multiplicative inverses).
+    </p>
+</remark>
+
+<p>
+    The next definition indicates some special kinds of rings.
+    Namely, those that have some of the missing properties.
+    These terms exist to make adding on a few basic properties easier.
+    There are other properties we might want in rings, and that's a large part
+    of what ring theorists study - what does having a given property tell you
+    about your ring?
+</p>
+
+<definition>
+    <statement>
+        <p>
+            A <alert>ring with identity</alert> is a ring <m>R</m> with the
+            additional property that:
+            <dl>
+                <li>
+                    <title>(MId)</title>
+
+                    <p>
+                        Multiplication has an identity, denoted <m>1</m>.
+                    </p>
+                </li>
+            </dl>
+            A <alert>commutative ring</alert> is a ring <m>R</m> with the
+            additional property that:
+            <dl>
+                <li>
+                    <title>(CM)</title>
+
+                    <p>
+                        Multiplication is commutative.
+                    </p>
+                </li>
+            </dl>
+            A <alert>division ring</alert> is a ring <m>R</m> with the
+            additional properties that:
+            <dl>
+                <li>
+                    <title>(MId)</title>
+
+                    <p>
+                        Multiplication has an identity, denoted <m>1</m>.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(MInv)</title>
+
+                    <p>
+                        Every nonzero element has a multiplicative inverse.
+                    </p>
+                </li>
+            </dl>
+        </p>
+    </statement>
+</definition>
+
+<question>
+    <statement>
+        <p>
+            In the same vein as <xref ref="rmk-ringsublistfield"/>,
+            what is the difference between a division ring and a field?
+            What is the difference between a commutative ring with identity and
+            a field?
+        </p>
+    </statement>
+</question>
+
+<example>
+    <statement>
+        <p>
+            Since all the properties on this list are also on the list for
+            fields, every field is automatically a ring!
+            In fact, one could define a field as a commutative division ring.
+        </p>
+    </statement>
+</example>
+
+<example>
+    <statement>
+        <p>
+            Which of <m>\N</m>, <m>\Z</m>, <m>\Q</m>, <m>\R</m>, and
+            <m>\C</m> are rings?
+            We've done a bunch of the legwork for this already.
+        </p>
+    </statement>
+</example>
+
+<example>
+    <statement>
+        <p>
+            Since <m>R=\{0\}</m> with the operations <m>+</m> and <m>\cdot</m>
+            defined the only way they can be is a field, it's also a ring.
+            However, this is not necessarily an interesting ring.
+        </p>
+    </statement>
+</example>
+
+<example>
+    <statement>
+        <p>
+            Let <m>S</m> be a ring and let <m>R=S[X]</m> be the set of all
+            polynomials with coefficients in
+            <m>S</m>.<fn>It may be helpful here to pretend that <m>S</m> is a ring you're already comfortable with, like <m>\bz</m>, <m>\bq</m>, <m>\br</m>, or <m>\bc</m>. However, the statement and proof will be identical for any ring <m>S</m> you're imagining.</fn>
+            Are we comfortable adding and multiplying polynomials?
+            Good!
+            Then with standard addition and multiplication, <m>R</m> is a ring.
+            Moreover, <m>R</m> has an identity or is a commutative ring when
+            <m>S</m> has those properties.
+            What actually needs to be shown here?
+        </p>
+    </statement>
+</example>
+
+<example>
+    <statement>
+        <p>
+            Let <m>S</m> be a ring and let <m>R=S[[X]]</m> be
+            the set of all (formal) power series with coefficients in <m>S</m>.
+            Addition and multiplication is done
+            <q>as if they were polynomials</q> with not even a passing thought
+            about convergence.
+            That is, if
+            <md>
+                a=\sum_{n=0}^{\infty} a_{n}X^{n}\text{ and }b=\sum_{n=0}^{\infty} b_{n}X^{n}
+            </md>
+            then
+            <md>
+                a+b=\sum_{n=0}^{\infty} (a_{n}+b_{n})X^{n}\text{ and }ab=\sum_{n=0}^{\infty}\left(\sum_{i=0}^{n}a_{i}b_{n-i}\right)X^{n}.
+            </md>
+            With these operations, <m>R</m> is a ring.
+            What actually needs to be shown here?
+        </p>
+    </statement>
+</example>
+
 </chapter>
