@@ -285,7 +285,7 @@
 
 <exercises xml:id="exercises-Fields">
 
-<exercise number="1.A">
+<exercise number="2.A">
     <statement>
       <p>
                 Complete the missing parts above.
@@ -322,7 +322,7 @@
             </p>
     </statement>
 </exercise>
-<exercise number="1.B" xml:id="ex-2B">
+<exercise number="2.B" xml:id="ex-2B">
     <statement>
       <p>
                 Here are some (non-)examples of fields.
@@ -362,7 +362,7 @@
             </p>
     </statement>
 </exercise>
-<exercise number="1.C" xml:id="ex-Zmod-p">
+<exercise number="2.C" xml:id="ex-Zmod-p">
     <statement>
       <p>
                 In <xref ref="eg-Zmod2"/>, We promised you more about the field
@@ -475,7 +475,7 @@
             </p>
     </statement>
 </exercise>
-<exercise number="1.D" xml:id="ex-fieldzds">
+<exercise number="2.D" xml:id="ex-fieldzds">
     <statement>
       <p>
                 We all <q>know</q> that <q>zero times anything is zero</q>.
@@ -501,7 +501,7 @@
             </p>
     </statement>
 </exercise>
-<exercise number="1.E" xml:id="ex-fieldzds2">
+<exercise number="2.E" xml:id="ex-fieldzds2">
     <statement>
       <p>
                 We all <q>know</q> that factoring to find the roots of a polynomial works
