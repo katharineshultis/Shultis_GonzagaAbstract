@@ -228,13 +228,13 @@
     </remark>t;
 
 <exercises xml:id="exercises-Subject">
-<exercise number="6.A">
+<exercise number="6.A" xml:id="ex-idealsmissingbits">
     <statement>
       <p>
                 Complete the missing parts above.
                 They're listed below to help you out!
-                <ol xml:id="ex-idealsmissingbits">
-                    <li>
+                <ol>
+                    <li xml:id="ex-trivialideals">
                         <p>
                             Explain briefly (without a formal proof) why <m>R</m> and
                             <m>\{0\}</m> are ideals of any ring <m>R</m>.

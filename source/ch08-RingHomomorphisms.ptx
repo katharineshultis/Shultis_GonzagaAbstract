@@ -3,7 +3,358 @@
 <chapter xml:id="ch-RingHomomorphisms" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Ring Homomorphisms</title><!--Chapter 8-->
 
-  <p>
-     See elsewhere for now. More is coming soon, I promise!
-      </p>
+<p>
+    The learning outcomes for this chapter are to...
+    <ul>
+        <li>
+            <p>
+                ...understand the statements and proofs of the Division Theorem
+                and Baby Bezout's Identity.
+            </p>
+        </li>
+
+        <li>
+            <p>
+                ...use the ideas in the proofs of the Division Theorem and Baby
+                Bezout's Identity to compute not only inverses in <m>\Z/p\Z</m>,
+                but also quotients and remainders for various division problems
+                in <m>\N</m>.
+            </p>
+        </li>
+    </ul>
+</p>
+<p>
+    The main goal of this chapter is to understand why <m>\Z/p\Z</m> is a field
+    when <m>p</m> is prime.
+    Recall that <m>p\in\Z</m> is prime if the only positive factors of <m>p</m>
+    are <m>1</m> and <m>p</m>.
+    Along the way, we'll use that any nonempty finite set of integers has both a
+    maximum and a minimum.
+    This is a consequence of the integers being well-ordered.
+    I don't want to get bogged down in those details, and so we'll stop dwelling
+    on this detail <em>now</em>.
+    We'll need a couple of named theorems.
+    But first, a <q>motivating</q> example!
+</p>
+
+<example xml:id="eg-divthm1">
+    <statement>
+        <p>
+            Consider <m>a=35</m> and <m>b=3</m>.
+            To divide <m>35</m> by <m>3</m>, we ask ourselves how many groups of
+            <m>3</m> paperclips we can make with <m>35</m> paperclips and how
+            many extra paperclips we'll have.
+            Since <m>11</m> groups of <m>3</m> paperclips is <m>33</m>
+            paperclips and <m>12</m> groups would need <m>36</m> paperclips
+            (which we don't have), we say that that <m>35</m> divided by
+            <m>3</m> is <m>11</m> and that there are <m>2</m> paperclips
+            leftover (<m>35-33=2</m>).
+            Notice that the number of leftover paperclips is non-negative and
+            less than the number of paperclips we want in each group of
+            paperclips.
+        </p>
+    </statement>
+</example>
+
+<theorem xml:id="thm-divthm">
+    <title>Division Theorem</title>
+
+    <statement>
+        <p>
+            Let <m>a,b\in \Z</m> with <m>b&gt;0</m> and <m>a\geq 0</m>.
+            There exist integers <m>q,r\geq 0</m> with <m>r&lt;b</m> such that
+            <m>a=bq+r</m>.
+        </p>
+    </statement>
+</theorem>
+
+<proof>
+    <p>
+        Consider the set <m>S=\{x\in\Z\mid 0\leq bx\leq a\}</m>.
+        We claim that <m>S</m> is a nonempty finite set.
+        Indeed, <m>T=\{y\in\Z\mid 0\leq y\leq a\}</m> is a finite set (it has
+        <m>a+1</m> elements), and <m>S\subseteq T</m>.
+        Additionally, <m>0\in S</m>, so <m>S</m> is nonempty.
+        As <m>S</m> is a nonempty finite set of integers, <m>\max S</m> exists.
+        Set <m>q=\max S</m> and <m>r=a-bq</m>.
+        As <m>q\in S</m>, we know <m>bq\leq a</m> and so <m>r\geq 0</m>.
+        It thus suffices to show <m>r&lt;b</m>, which we'll do by contradiction.
+    </p>
+
+    <p>
+        So suppose for a contradiction that <m>r\geq b</m>.
+        Then,
+        <md alignment="align">
+            <mrow>a&amp;= bq+r&amp;\text{by definition of }q,r</mrow>
+            <mrow>&amp;= bq+(b-b)+r&amp;\text{by adding }0</mrow>
+            <mrow>&amp;= b(q+1)+(r-b)&amp;\text{by properties of }\Z \text{ as a ring with identity}.</mrow>
+        </md>
+        Since <m>r\geq b</m>, we also know <m>r-b\geq 0</m>, giving that
+        <m>q+1\in S</m>.
+        As <m>q</m> was defined to be the largest element of the set <m>S</m>,
+        this is a contradiction.
+        Hence, <m>r&lt;b</m>, which completes the proof.
+    </p>
+</proof>
+
+<definition>
+    <statement>
+        <p>
+            In the above theorem, <m>q</m> is called the <alert>quotient</alert>
+            and <m>r</m> is the <alert>remainder</alert>.
+        </p>
+    </statement>
+</definition>
+
+<example xml:id="eg-divthm2">
+    <statement>
+        <p>
+            We'll do <xref ref="eg-divthm1"/> again using this new notation.
+            We have
+            <m>S=\{x\in\Z\mid 0\leq 3x\leq 35\}=\{0,1,2,3,4,5,6,7,8,9,10,11\}</m>
+            since <m>0,3,6,9,12,15,18,21,24,27,30,33</m> are all the integer
+            multiples of three that are non-negative and at most <m>35</m>.
+            So <m>\max S=11=q</m> and <m>r=35-3\cdot 11=2</m>.
+            Note that <m>0\leq r&lt;3</m>.
+        </p>
+    </statement>
+</example>
+
+<example xml:id="eg-divthm3">
+    <statement>
+        <p>
+            Consider <m>a=35</m> and <m>b=5</m>.
+            Then <m>S=\{x\in\Z\mid 0\leq 5x\leq 35\}=\{0,1,2,3,4,5,6,7\}</m>
+            since <m>0,5,10,15,20,25,30,35</m> are all the integer multiples of
+            five that are non-negative and at most <m>35</m>.
+            So <m>\max S=7=q</m> and <m>r=35-5\cdot 7=0</m>.
+            Note that <m>0\leq r&lt;5</m>.
+        </p>
+    </statement>
+</example>
+
+<theorem xml:id="thm-bbi">
+    <title>Baby Bezout's Identity</title>
+
+    <statement>
+        <p>
+            Let <m>a,p\in\N</m> with <m>p</m> prime and <m>a&lt;p</m>.
+            There exist integers <m>x,y\in\Z</m> such that <m>ax+py=1</m>.
+        </p>
+    </statement>
+</theorem>
+
+<proof>
+    <p>
+        Consider the set <m>S=\{ax+py\mid x,y\in\Z, 0&lt;ax+py\leq p\}</m>.
+        The set <m>S</m> is nonempty as <m>p=a\cdot 0+p\cdot 1\in S</m>.
+        Additionally, <m>S</m> is a finite set as it is a subset of the set
+        <m>T=\{z\in\Z\mid 0&lt;z\leq p\}</m> which has <m>p+1</m> elements.
+        As <m>S</m> is a nonempty finite set of integers, it has a smallest
+        element.
+        Set <m>d=\min S</m>.
+        We will show that <m>d=1</m>.
+        The first step in doing so is to show that <m>d\mid s</m> for all
+        <m>s\in S</m>, which we'll do by contradiction.
+    </p>
+
+    <p>
+        So, assume <m>s\in S</m> and <m>d\nmid s</m>.
+        As <m>s,d\in S</m>, there exist integers <m>x,y,x',y'</m> such that
+        <md xml:id="eq-Bezoutpfeqn" number="yes">
+            s=ax+py\qquad\text{and}\qquad d=ax'+py'.
+        </md>
+        Note that <m>s,d&gt;0</m>.
+        By <xref ref="thm-divthm"/> there exist integers <m>q,r\geq 0</m> with
+        <m>r&lt;d</m> such that <m>s=dq+r</m>.
+        Since <m>d\nmid s</m>, we must also have that <m>r&gt;0</m>.
+        Rewriting the expression <m>s=dq+r</m> and using
+        <xref ref="eq-Bezoutpfeqn"/>, we then have that
+        <md alignment="align">
+            <mrow>r&amp;=s-dq&amp;\text{by subtracting }dq\text{ from both sides of }dq+r=s</mrow>
+            <mrow>&amp;=(ax+py)-(ax'+py')q&amp;\text{ by } <xref ref="eq-Bezoutpfeqn"/></mrow>
+            <mrow>&amp;=a(x-x'q)+p(y-y'q)&amp;\text{by properties of }\Z\text{ as a ring}.</mrow>
+        </md>
+        Note that <m>x-x'q</m> and <m>y-y'q</m> are both integers and that
+        <m>0&lt; r&lt; d\leq p</m>.
+        Thus, <m>r\in S</m>, which yields a contradiction as <m>d</m> is the
+        smallest element in <m>S</m>.
+        This shows that <m>d\mid s</m> for all <m>s\in S</m>.
+    </p>
+
+    <p>
+        Next, note that <m>a=a\cdot1+p\cdot 0\in S</m> as well.
+        So we know that <m>d\mid a</m> and <m>d\mid p</m>.
+        As <m>a&lt;p</m> we must have that <m>d&lt;p</m> and so by definition of
+        prime, we know that <m>d=1</m>.
+    </p>
+</proof>
+
+<p>
+    We can generalize this quite a bit.
+    With a careful definition of the greatest common divisor of two positive
+    integers <m>a</m> and <m>b</m>, there exist integers <m>x</m> and <m>y</m>
+    such that <m>ax+by</m> is the greatest common divisor of <m>a</m> and
+    <m>b</m>.
+    This more general version is called Bezout's Identity and can be proven in a
+    similar manner.
+    The bad news is that the proof of Bezout's Identity does not enlighten us on
+    how to actually find the integers <m>x</m> and <m>y</m> such that
+    <m>ax+by=\gcd(a,b)</m>.
+    Finding the greatest common divisor of two positive integers can be done
+    using the Division Theorem repeatedly, in a process called the Division
+    Algorithm.
+    As our main goal in this chapter is to prove that <m>\Z/p\Z</m> is a field
+    when <m>p</m> is prime, we'll avoid getting excessively interested in the
+    integers and instead focus on said goal.
+</p>
+
+<theorem>
+    <statement>
+        <p>
+            When <m>p\in\Z</m> is prime, the ring <m>\Z/p\Z</m> is a field.
+        </p>
+    </statement>
+</theorem>
+
+<proof>
+    <p>
+        Note that as we know <m>\Z/p\Z</m> is a ring, it only remains to be
+        shown that <m>\Z/p\Z</m> is commutative, has a multiplicative identity,
+        and every nonzero element has a multiplicative inverse.
+        We'll start by showing <m>R/I</m> is a commutative ring or has identity
+        whenever <m>R</m> has those properties and <m>I</m> is an ideal of
+        <m>R</m>.
+        So let <m>R</m> be a commutative ring and <m>I</m> an ideal of <m>R</m>.
+        Also, let <m>a+I,b+I\in R/I</m>.
+        Then,
+        <md alignment="align">
+            <mrow>(a+I)(b+I)&amp;= ab+I&amp;\text{by definition of multiplication in }R/I</mrow>
+            <mrow>&amp;= ba+I&amp;\text{as }R\text{ is commutative}</mrow>
+            <mrow>&amp;=(b+I)(a+I)&amp;\text{by definition of multiplication in }R/I</mrow>
+        </md>
+        so that <m>R/I</m> is indeed a commutative ring.
+    </p>
+
+    <p>
+        Similarly, let <m>R</m> be a ring with identity, denoted <m>1</m> and
+        <m>I</m> an ideal of <m>R</m>.
+        Also let <m>a+I\in R/I</m>.
+        Then,
+        <md alignment="align">
+            <mrow>(1+I)(a+I)&amp;= 1\cdot a+I&amp;\text{by definition of multiplication in }R/I</mrow>
+            <mrow>&amp;= a+I&amp;\text{as }1\text{ is the multiplicative identity of }R</mrow>
+            <mrow>&amp;= a\cdot 1+I&amp;\text{as }1\text{ is the multiplicative identity of }R</mrow>
+            <mrow>&amp;=(a+I)(1+I)&amp;\text{by definition of multiplication in }R/I</mrow>
+        </md>
+        so that <m>1+I</m> is the multiplicative identity of <m>R/I</m>.
+    </p>
+
+    <p>
+        What remains is to show that every nonzero element of <m>\Z/p\Z</m> has
+        a multiplicative inverse, so let <m>[a]\in\Z/p\Z</m> be nonzero and note
+        that we may assume <m>0&lt; a&lt;p</m> as every nonzero coset has a
+        representative in that range.
+        By <xref ref="thm-bbi"/> there exist integers <m>x,y</m> such that
+        <m>ax+py=1</m>.
+        Note that
+        <md alignment="align">
+            <mrow>[a]\cdot[x]&amp;= [a]\cdot[x]+[0]&amp;\text{by definition of additive identity}</mrow>
+            <mrow>&amp;= [a]\cdot[x]+[py]&amp;\text{as }[py]=[0]\text{ in }\Z/p\Z</mrow>
+            <mrow>&amp;= [ax]+[py]&amp;\text{by definition of multiplication in }\Z/p\Z</mrow>
+            <mrow>&amp;= [ax+py]&amp;\text{by definition of addition in }\Z/p\Z</mrow>
+            <mrow>&amp;= [1]&amp;\text{as }ax+py=1\text{ in }\Z</mrow>
+        </md>
+        so that <m>[x]</m> is the multiplicative inverse of <m>[a]</m>.
+    </p>
+
+    <p>
+        We have shown that <m>\Z/p\Z</m> is a commutative ring with identity in
+        which every nonzero element has a multiplicative inverse; hence,
+        <m>\Z/p\Z</m> is a field.
+    </p>
+</proof>
+
+<example xml:id="eg-divalginv">
+    <statement>
+        <p>
+            We can use repeated applications of the Division Theorem and the
+            proof that <m>\Z/p\Z</m> is a field to find the inverse of any
+            nonzero element in <m>\Z/p\Z</m> with <m>p</m> prime.
+            For instance, to find the inverse of <m>[10]</m> in <m>\Z/17\Z</m>,
+            we must first find integers <m>x,y</m> such that <m>10x+17y=1</m>.
+            To do this, we'll use the division algorithm several times.
+            As we'll want to keep careful track of the dividends later on, they
+            are in color throughout.
+            <md alignment="align" number="yes">
+                <mrow xml:id="eq-divalg1">{\color{MyRed}17}&amp;={\color{MyBlue}10}\cdot 1 +{\color{MyGreen}7}</mrow>
+                <mrow xml:id="eq-divalg2">{\color{MyBlue}10}&amp;={\color{MyGreen}7}\cdot 1 + 3</mrow>
+                <mrow xml:id="eq-divalg3">{\color{MyGreen}7}&amp;=3\cdot 2 + 1.</mrow>
+            </md>
+            In each step, our new divisor <m>b</m> is the previous remainder and
+            our new dividend <m>a</m> is the previous divisor.
+            We stop when we obtain a remainder of <m>1</m> and start working
+            backwards.
+            The first backwards step is to solve each of the existing equations
+            for the remainders:
+            <md alignment="align" number="yes">
+                <mrow xml:id="eq-rem1">{\color{MyGreen}7}&amp;={\color{MyRed}17}-{\color{MyBlue}10}&amp;\text{by rewriting }<xref ref="eq-divalg1"/></mrow>
+                <mrow xml:id="eq-rem2">3&amp;={\color{MyBlue}10}-{\color{MyGreen}7}&amp;\text{by rewriting }<xref ref="eq-divalg2"/></mrow>
+                <mrow xml:id="eq-rem3">1&amp;={\color{MyGreen}7}-3\cdot 2&amp;\text{by rewriting} <xref ref="eq-divalg3"/>.</mrow>
+            </md>
+            Then we substitute the remainder expressions back in one at a time,
+            making sure to keep track of the dividends carefully:
+            <md alignment="align">
+                <mrow>1&amp;={\color{MyGreen}7}-3\cdot 2&amp;\text{ start with }<xref ref="eq-rem3"/></mrow>
+                <mrow>&amp;={\color{MyGreen}7}-({\color{MyBlue}10}-{\color{MyGreen}7})\cdot 2&amp;\text{substitute back in using }<xref ref="eq-rem2"/></mrow>
+                <mrow>&amp;={\color{MyGreen}7}\cdot 3+{\color{MyBlue}10}\cdot (-2)&amp;\text{simplify, keeping track of the dividends {\color{MyGreen}7} and {\color{MyBlue}10}}</mrow>
+                <mrow>&amp;= ({\color{MyRed}17}-{\color{MyBlue}10})\cdot 3+{\color{MyBlue}10}\cdot(-2)&amp;\text{substitute back in using }<xref ref="eq-rem1"/></mrow>
+                <mrow>&amp;={\color{MyRed}17}\cdot 3 +{\color{MyBlue}10}\cdot(-5)&amp;\text{simplify, keeping track of the dividends {\color{MyBlue}10} and {\color{MyRed}17}}.</mrow>
+            </md>
+            We thus know that <m>1=17\cdot 3+10\cdot(-5)</m> and so using the
+            proof that <m>\Z/p\Z</m> is a field, we see that <m>[-5]=[12]</m> is
+            the inverse of <m>[10]</m> in <m>\Z/p\Z</m>.
+            To check this we can see that
+            <m>[10]\cdot[-5]=[-50]=[17\cdot(-3)+1]=[1]</m>.
+            Alternately <m>[10]\cdot[12]=[120]=[17\cdot 7+1]=[1]</m>.
+        </p>
+    </statement>
+</example>
+
+<exercises xml:id="exercises-ringhoms">
+<exercise number="8.A">
+    <statement>
+      We didn't skip anything in this chapter that I want you to spend any time on, so the missing-pieces problem doesn't exist!
+    </statement>
+</exercise>
+<exercise number="8.B">
+    <statement>
+      <p>
+                Here are some computational examples to help you understand these ideas
+                better.
+                Each has its own directions.
+                <ol>
+                    <li>
+                        <p>
+                            Following <xref ref="eg-divthm2"/> and <xref ref="eg-divthm3"/>,
+                            find the quotient and remainder for the pairs of integers
+                            <m>87</m> and <m>8</m>, <m>138</m> and <m>17</m>, and <m>192</m>
+                            and <m>12</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Following <xref ref="eg-divalginv"/>, find the inverse of
+                            <m>[3]</m> in <m>\Z/7\Z</m>, the inverse of <m>[5]</m> in
+                            <m>\Z/19\Z</m>, and the inverse of <m>[17]</m> in
+                            <m>\Z/37\Z</m>.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+</exercises>
+
 </chapter>
