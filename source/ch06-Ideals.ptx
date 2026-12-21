@@ -1,9 +1,358 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<chapter xml:id="ch-Ideals" xmlns:xi="http://www.w3.org/2001/XInclude">
+<chapter xml:id="ch-ideals" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Ideals</title><!--Chapter 6-->
 
   <p>
-     See elsewhere for now. More is coming soon, I promise!
-      </p>
+        The learning outcomes for this chapter are to...
+        <ul>
+            <li>
+                <p>
+                    ...state the definition of an ideal.
+                </p>
+            </li>
+  
+            <li>
+                <p>
+                    ...give several examples of ideals.
+                </p>
+            </li>
+        </ul>
+    </p>
+    <!-- I hope everyone knows which is left and which is right. If you're struggling to remember, your left hand makes an ``L'' when you hold out your pointer finger and thumb. If you're weird like me, you may use this trick in reverse to remember that the bottom of an ``L'' heads right and that ``\reflectbox{L}'' is not correct.-->
+    <definition xml:id="defn-ideals">
+        <statement>
+            <p>
+                Let <m>R</m> be a ring and <m>I</m> a subset of <m>R</m>.
+                We say that <m>I</m> is a <alert>left ideal</alert> of <m>R</m> if
+                <m>I</m> is a subring of <m>R</m> and <m>I</m> is closed under left
+                multiplication by elements of <m>R</m>.
+                That is, if <m>ra\in I</m> for every <m>r\in R</m> and
+                <m>a\in I</m>.
+                We say that <m>I</m> is a <alert>right ideal</alert> of <m>R</m> if
+                <m>I</m> is a subring of <m>R</m> and <m>I</m> is closed under right
+                multiplication by elements of <m>R</m>.
+                That is, if <m>ar\in I</m> for every <m>r\in R</m> and
+                <m>a\in I</m>.
+                We say that <m>I</m> is an <alert>ideal</alert> of <m>R</m> (or
+                <alert>two-sided ideal</alert> for emphasis) if <m>I</m> is both a
+                left and right ideal of <m>R</m>.
+            </p>
+        </statement>
+    </definition>
+  
+    <remark>
+        <p>
+            Something that helped Dr.
+            Shultis when learning about ideals was to think of the elements in an
+            ideal as having <q>cooties</q>.
+            When an element in the ring is touched (multiplied) by an element of the
+            ideal, the result is an element with <q>cooties.</q> For a left ideal,
+            the elements have cooties on their left side, and for a right ideal,
+            they have cooties on their right side.
+            Elements in a two-sided ideal have cooties on both sides.
+        </p>
+    </remark>
+  
+    <remark>
+        <p>
+            Note that if <m>R</m> is a commutative ring, these three notions are all
+            the same.
+            Also, most of our efforts (past a definition and a few examples) will be
+            on two-sided ideals.
+        </p>
+    </remark>
+  
+    <example>
+        <statement>
+            <p>
+                For any ring, <m>R</m>, both <m>R</m> and <m>\{0\}</m> are ideals of
+                <m>R</m>.
+                Why?
+                These ideals are considered <q>trivial</q> in the sense that they
+                are ideals of EVERY ring, so they're always there.
+                When we're looking for <q>non-trivial</q> ideals, we're hoping to
+                find more than just these two.
+            </p>
+        </statement>
+    </example>
+  
+    <theorem>
+        <title>Corn, J.</title>
+  
+        <statement>
+            <p>
+                Let <m>I</m> be a subring of <m>R</m>.
+                Then <m>I</m> is an ideal of <m>R</m> if and only if <m>I</m> is
+                both a left and right ideal of
+                <m>R</m>.<fn>This was not part of the original notes; however, a student in the Fall 2017 class remarked on it in lecture and so it became a Theorem in these notes named after her. You too can have insights that make a permanent mark on these notes!</fn>
+            </p>
+        </statement>
+    </theorem>
+  
+    <theorem xml:id="thm-idealtest">
+        <title>Ideal Test</title>
+  
+        <statement>
+            <p>
+                Let <m>I</m> be a nonempty subset of a ring <m>R</m>.
+                The set <m>I</m> is an ideal if for any <m>a,b\in I</m> and
+                <m>r\in R</m> we have <m>a-b\in I</m>, <m>ar\in I</m> and
+                <m>ra\in I</m>.
+            </p>
+        </statement>
+    </theorem>
+  
+    <proof>
+        <p>
+            Let <m>I</m> be a nonempty subset of a ring <m>R</m> and assume that for
+            any <m>a,b\in I</m> and <m>r\in R</m>, we have <m>a-b,ar,ra\in I</m>.
+            To show this is an ideal, we need that <m>I</m> is a subring of <m>R</m>
+            and that <m>ar,ra\in I</m> for every <m>a\in I</m> and <m>r\in R</m>.
+            So the only missing piece is showing it is a subring.
+            We'll do that with <xref ref="thm-subringtest2"/>, i.e.
+            the Second Subring Test.
+            In order to do that, we'll let <m>a,b\in I</m> and need to show that
+            <m>a-b,ab\in I</m>.
+            For all <m>a,b\in I</m>, we were given that <m>a-b\in I</m>.
+            Also, as <m>b\in I\subseteq R</m>, we know <m>ab\in I</m>.
+            Hence, <m>I</m> is a subring of <m>R</m> by the Second Subring Test and
+            so <m>I</m> is an ideal of
+            <m>R</m>.<fn>This is WAY too many words for such a straightforward proof.</fn>
+        </p>
+    </proof>
+  
+    <example>
+        <statement>
+            <p>
+                Note that <m>n\Z</m> is an ideal of the commutative ring <m>\Z</m>.
+                We already showed that <m>n\Z</m> was a subring of <m>\Z</m>, so we
+                just need to show the multiplicative <q>cooties</q> property.
+                Note that for any <m>a\in n\Z</m>, we may write <m>a=bn</m> for some
+                <m>b\in\Z</m>.
+                Then, for any <m>c\in\Z</m>, we have <m>ac=(bn)c=(bc)n</m> and
+                <m>bc\in\Z</m>, so <m>ac\in n\Z</m>.
+            </p>
+        </statement>
+    </example>
+  
+    <definition>
+        <statement>
+            <p>
+                Let <m>R</m> be a ring and <m>a_{1},\ldots,a_{n}\in R</m>.
+                The <alert>ideal generated by <m>a_{1},\ldots,a_{n}</m> </alert> is
+                denoted <m>(a_{1},\ldots,a_{n})</m> and is the smallest ideal of
+                <m>R</m> containing the set <m>\{a_{1},\ldots,a_{n}\}</m>.
+            </p>
+        </statement>
+    </definition>
+  
+    <remark>
+        <p>
+            Similar definitions can be made for the left and right ideals generated
+            by a set of elements.
+            Let me know if I should be more explicit here.
+        </p>
+    </remark>
+  
+    <question>
+        <statement>
+            <p>
+                Let <m>R</m> be a ring and <m>a_{1},\ldots,a_{n}\in R</m>.
+                Can you write down a formula for an arbitrary element of the ideal
+                generated by <m>\{a_{1},\ldots,a_{n}\}</m>?
+            </p>
+        </statement>
+    </question>
+    <!--\begin{eg}--> <!--	In $\Z$, the ideal generated by $n$ is $n\Z$. Why?-->
+    <!--\end{eg}-->
+    <example>
+        <statement>
+            <p>
+                The left ideal of <m>M_{2}(\R)</m> generated by
+                <m>\left[\begin{array}{cc}1&amp;0\\0&amp;0\end{array}\right]</m> is
+                the set of all matrices of the form
+                <m>\left[\begin{array}{cc}a &amp;0\\c&amp;0\end{array}\right]</m>
+                with <m>a,c\in\R</m>.
+                What details need to be checked to show this?
+            </p>
+        </statement>
+    </example>
+  
+    <example>
+        <statement>
+            <p>
+                The ideal <m>(x^{2})</m> of <m>\Z[x]</m> consists of all polynomials
+                with integer coefficients whose constant and linear terms are zero.
+                Note that in all such polynomials, we can factor out an
+                <m>x^{2}</m>.
+            </p>
+        </statement>
+    </example>
+  
+    <example>
+        <statement>
+            <p>
+                The polynomials in the ideal <m>(2,x^{2})</m> of <m>\Z[x]</m> are
+                all those whose constant and linear terms have even coefficients.
+                Why?
+                Note that this means that <m>(x^{2})\subsetneq(2,x^{2})</m>.
+                Is it always the case that
+                <md>
+                    (a_{1},\ldots,a_{n})\subsetneq(a_{1},\ldots,a_{n},a_{n+1})?
+                </md>
+            </p>
+        </statement>
+    </example>
+  
+    <theorem xml:id="thm-idealcosets">
+        <statement>
+            <p>
+                Let <m>I</m> be an ideal of a ring <m>R</m>.
+                For <m>a,b\in R</m>, define a relation <m>\sim</m> on <m>R</m> by
+                <m>a\sim b</m> if and only if <m>a-b\in I</m>.
+                This is an equivalence relation.
+            </p>
+        </statement>
+    </theorem>
+  
+    <remark>
+        <p>
+            Note that as an immediate consequence of <xref ref="thm-idealcosets"/>,
+            the equivalence classes
+            <md>
+                [a]=\overline{a}=\{b\in R:a-b\in I\}
+            </md>
+            form a partition of the ring <m>R</m>.
+        </p>
+    </remark>t;
+
+<exercises xml:id="exercises-Subject">
+<exercise number="6.A">
+    <statement>
+      <p>
+                Complete the missing parts above.
+                They're listed below to help you out!
+                <ol xml:id="ex-idealsmissingbits">
+                    <li>
+                        <p>
+                            Explain briefly (without a formal proof) why <m>R</m> and
+                            <m>\{0\}</m> are ideals of any ring <m>R</m>.
+                            As a notational remark, as a subring of any ring <m>R</m>, the
+                            set containing only <m>0</m> is actually the ideal generated by
+                            <m>0</m>, so we can denote this either by <m>(0)</m> or by
+                            <m>\{0\}</m>.
+                            The first is typically considered easier to write and type.
+                            Some people get even lazier and write this ring as simply
+                            <m>0</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Let <m>R</m> be a ring.
+                            Write down a formula for an arbitrary element of the ideal
+                            generated by <m>\{a_{1},\ldots,a_{n}\}</m> with
+                            <m>a_{1},\ldots,a_{n}\in R</m>.
+                            It may help to first use small examples (say <m>n=1</m> or
+                            <m>2</m>) and then generalize your work.
+                            No formal proof is required here.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Prove that the left ideal of <m>M_{2}(\R)</m> generated by
+                            <m>\left[\begin{array}{cc}1&amp;0\\0&amp;0\end{array}\right]</m>
+                            is the set of matrices in <m>M_{2}(\R)</m> of the form
+                            <m>\left[\begin{array}{cc}a&amp;0\\c&amp;0\end{array}\right]</m>
+                            with <m>a,c\in\R</m>.
+                            Note that the left ideal of <m>M_{2}(\R)</m> generated by
+                            <m>\left[\begin{array}{cc}1&amp;0\\0&amp;0\end{array}\right]</m>
+                            is, by definition, the smallest left ideal that contains the
+                            element
+                            <m>\left[\begin{array}{cc}1&amp;0\\0&amp;0\end{array}\right]</m>.
+                            To show this is the claimed set of matrices, you need to both
+                            show that every element of the form
+                            <m>\left[\begin{array}{cc}a&amp;0\\c&amp;0\end{array}\right]</m>
+                            must be in the left ideal generated by
+                            <m>\left[\begin{array}{cc}1&amp;0\\0&amp;0\end{array}\right]</m>,
+                            and that the set of such matrices forms a left ideal.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Explain why the ideal <m>(2,x^{2})</m> of <m>\Z[x]</m> consists
+                            of all polynomials with integer coefficients whose constant and
+                            linear terms have even coefficients.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Let <m>a_{1},\ldots,a_{n},a_{n+1}</m> be distinct elements of a
+                            ring.
+                            Explain why the proper containment
+                            <m>(a_{1},\ldots,a_{n})\subsetneq(a_{1},\ldots,a_{n},a_{n+1})</m>
+                            does not always hold and
+                            <m>(a_{1},\ldots,a_{n})\subseteq(a_{1},\ldots,a_{n},a_{n+1})</m>
+                            does hold.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Prove <xref ref="thm-idealcosets"/>.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="6.B">
+    <statement>
+      <p>
+                Here are some (non-)examples and basic facts about ideals.
+                Each problem has its own directions.
+                <ol>
+                    <li>
+                        <p>
+                            Let <m>R</m> be a ring with identity.
+                            Show that <m>(1)=R</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Let <m>F</m> be a field (and hence a ring).
+                            Show that the only ideals of <m>F</m> are <m>(0)</m> and
+                            <m>F</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            We know that <m>\Z\subsetneq\Q\subsetneq\R\subsetneq\C</m> are
+                            all rings.
+                            Are any of these ideals of eachother?
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Go back to the list of subrings of <m>M_{2}(\R)</m> that you
+                            created for Exercise <xref ref="ex-subringegs"/>
+                            <xref ref="ex-subringsofmatrixring"/>.
+                            Identify which of those subrings are left, right, or two-sided
+                            ideals and which are not.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+</exercises>
+
+
 </chapter>
