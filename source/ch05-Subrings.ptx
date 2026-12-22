@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-Subrings" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Subrings</title><!--Chapter 5-->
+
+<p>
+    The learning outcomes for this chapter are to...
+    <ul>
+        <li>
+            <p>
+                ...state the definition of a subring.
+            </p>
+        </li>
+
+        <li>
+            <p>
+                ...give several examples of subrings.
+            </p>
+        </li>
+
+        <li>
+            <p>
+                ...use the First or Second Subring Test to shorten the argument
+                showing that a subset is a subring.
+            </p>
+        </li>
+    </ul>
+</p>
+ <p>
+      A ring is a set with some properties.
+      Sets have sub-sets.
+      If a subset of a ring also has the properties of a ring, then it's more than
+      just a subset it's a sub<em>ring</em>.
+      Here's a more formal definition:
+  </p>
+ 
+  <definition xml:id="defn-subring">
+      <statement>
+          <p>
+              Let <m>(R,+,\cdot)</m> be a ring.
+              A (nonempty) subset <m>S\subseteq R</m> is a <alert>subring</alert>
+              of <m>R</m> provided that
+              <dl>
+                  <li>
+                      <title>(ACl)</title>
+ 
+                      <p>
+                          The sum of two elements in <m>S</m> is again an element
+                          of <m>S</m>.
+                          That is, if <m>a,b\in S</m>, then so is <m>a+b</m>.
+                      </p>
+                  </li>
+ 
+                  <li>
+                      <title>(MCl)</title>
+ 
+                      <p>
+                          The product of two elements in <m>S</m> is again an
+                          element of <m>S</m>.
+                          That is, if <m>a,b\in S</m>, then so is <m>a\cdot b</m>.
+                      </p>
+                  </li>
+ 
+                  <li>
+                      <title>(R)</title>
+ 
+                      <p>
+                          The set <m>S</m> together with the operations <m>+</m>
+                          and <m>\cdot</m> is a ring.
+                          That is, it satisfies the axioms of a ring:
+                          <dl>
+                              <li>
+                                  <title>(Ass)</title>
+ 
+                                  <p>
+                                      Both operations are associative.
+                                  </p>
+                              </li>
+ 
+                              <li>
+                                  <title>(CA)</title>
+ 
+                                  <p>
+                                      Addition is commutative.
+                                  </p>
+                              </li>
+ 
+                              <li>
+                                  <title>(Dist)</title>
+ 
+                                  <p>
+                                      Multiplication distributes over addition.
+                                  </p>
+                              </li>
+ 
+                              <li>
+                                  <title>(AId)</title>
+ 
+                                  <p>
+                                      Addition has an identity, denoted <m>0</m>.
+                                  </p>
+                              </li>
+ 
+                              <li>
+                                  <title>(AInv)</title>
+ 
+                                  <p>
+                                      Every element has an additive inverse.
+                                  </p>
+                              </li>
+                          </dl>
+                      </p>
+                  </li>
+              </dl>
+          </p>
+      </statement>
+  </definition>
+ 
+  <remark xml:id="qu-subringnonempty">
+      <p>
+          The word <q>nonempty</q> is in parentheses because it isn't really
+          necessary for the definition.
+          Every ring <em>must</em> be non-empty (as every ring <alert>has</alert>
+          an additive identity element).
+          However, it is sometime helpful to be reminded that the empty set is NOT
+          a ring.
+      </p>
+  </remark>
+ 
+  <example xml:id="eg-trivialsubrings">
+      <statement>
+          <p>
+              Let <m>R</m> be a ring.
+              Then, <m>\{0\}</m> and <m>R</m> are subrings of <m>R</m>.
+              Is this clear?
+          </p>
+      </statement>
+  </example>
+ 
+  <remark xml:id="rmk-closure">
+      <p>
+          The first and second items here are typically referred to as additive
+          and multiplicative <em>closure</em>.
+          We say that a set <m>A</m> is <alert>closed</alert> under an operation
+          <m>\star</m> if <m>x\star y\in A</m> for every <m>x,y\in A</m>.
+          For example, we made some awkward remarks in the exercises for
+          <xref ref="ch-rings"/> about how the sum and composition of two
+          continuous functions is again continuous.
+          Another way to say some of the stuff in Exercise
+          <xref ref="ex-endrings"/> is that <m>\cc</m> is a subring of the set of
+          all functions from <m>\R</m> to <m>\R</m>, and that <m>\cc</m> is
+          <em> closed under composition</em>.
+      </p>
+  </remark>
+ 
+  <remark>
+      <p>
+          Another way to describe the closure of a subset is under an operation is
+          to think about the function that defines the operation.
+          If <m>\phi:A\times A\to A</m> defines an operation, and
+          <m>B\subset A</m> then we can restrict the domain of <m>\phi</m> to a
+          <q>smaller</q> function <m>\phi_{\text{rest}}:B\times B\to A</m>.
+          If the outputs of this restricted function all land not just in <m>A</m>
+          but in <m>B</m>, so we can say <m>\phi_{\text{rest}}:B\times B\to B</m>,
+          then the set <m>B</m> is closed under the operation defined by
+          <m>\phi</m>.
+      </p>
+  </remark>
+ 
+  <remark>
+      <p>
+          Whew - Definition <xref ref="defn-subring"/> is a long list!
+          Good news: we can actually shorten the list.
+      </p>
+  </remark>
+ 
+  <theorem xml:id="thm-subringtest1">
+      <title>First Subring Test</title>
+ 
+      <statement>
+          <p>
+              A nonempty subset <m>S</m> of a ring <m>R</m> is a subring provided
+              that
+              <ul>
+                  <li>
+                      <p>
+                          For all <m>a,b\in S</m>, the element <m>a+b</m> is also
+                          in <m>S</m>, and
+                      </p>
+                  </li>
+ 
+                  <li>
+                      <p>
+                          For all <m>a,b\in S</m>, the element <m>ab</m> is also
+                          in <m>S</m>, and
+                      </p>
+                  </li>
+ 
+                  <li>
+                      <p>
+                          For all <m>a\in S</m>, the element <m>-a\in S</m>.
+                      </p>
+                  </li>
+              </ul>
+          </p>
+      </statement>
+  </theorem>
+ 
+  <proof>
+      <p>
+          To prove this, we must show that if <m>S</m> does just those three
+          things, then it satisfies ALL of the axioms of a subring:
+          <dl>
+              <li>
+                  <title>(ACl)</title>
+ 
+                  <p>
+                      The first part of <xref ref="thm-subringtest1"/> is exactly
+                      what it means for <m>S</m> to be closed under addition.
+                  </p>
+              </li>
+ 
+              <li>
+                  <title>(MCl)</title>
+ 
+                  <p>
+                      The second part of <xref ref="thm-subringtest1"/> is exactly
+                      what it means for <m>S</m> to be closed under
+                      multiplication.
+                  </p>
+              </li>
+ 
+              <li>
+                  <title>(R)</title>
+ 
+                  <p>
+                      Let's go through the list:
+                      <dl>
+                          <li>
+                              <title>(Ass)</title>
+ 
+                              <p>
+                                  Associativity doesn't change as we look at a
+                                  smaller set.
+                                  More formally, if <m>a,b,c\in S</m>, then
+                                  <m>a,b,c\in R</m> since <m>S\subseteq R</m> and
+                                  so <m>a+(b+c)=(a+b)+c</m> and
+                                  <m>a(bc)=(ab)c</m>.
+                              </p>
+                          </li>
+ 
+                          <li>
+                              <title>(CA)</title>
+ 
+                              <p>
+                                  Neither does commutativity.
+                              </p>
+                          </li>
+ 
+                          <li>
+                              <title>(Dist)</title>
+ 
+                              <p>
+                                  Nor distributivity.
+                              </p>
+                          </li>
+ 
+                          <li>
+                              <title>(AId)</title>
+ 
+                              <p>
+                                  Yeah, how do we know <m>0\in S</m> just based on
+                                  the three assumptions above?
+                              </p>
+                          </li>
+ 
+                          <li>
+                              <title>(AInv)</title>
+ 
+                              <p>
+                                  The third part of <xref ref="thm-subringtest1"/>
+                                  means that <m>S</m> contains the additive
+                                  inverses of all of its elements.
+                              </p>
+                          </li>
+                      </dl>
+                  </p>
+              </li>
+          </dl>
+          Since we've shown all of the properties of a subring hold, we know that
+          <m>S\subseteq R</m> is a subring.
+      </p>
+  </proof>
+ 
+  <theorem xml:id="thm-subringtest2">
+      <title>Second Subring Test</title>
+ 
+      <statement>
+          <p>
+              A nonempty subset <m>S</m> of a ring <m>R</m> is a subring provided
+              that
+              <ul>
+                  <li>
+                      <p>
+                          for all <m>a,b\in S</m>, <m>a-b\in S</m> and
+                      </p>
+                  </li>
+ 
+                  <li>
+                      <p>
+                          for all <m>a,b\in S</m>, <m>ab\in S</m>.
+                      </p>
+                  </li>
+              </ul>
+          </p>
+      </statement>
+  </theorem>
+ 
+  <example>
+      <statement>
+          <p>
+              We have that <m>\C\supseteq\R\supseteq\Q\supseteq\Z</m> are all
+              rings, so <m>\Z,\Q,\R,\C</m> are all subrings of <m>\C</m>, etc.
+              Also, we have that <m>\cc</m> (the ring of all continuous functions
+              from <m>\R</m> to <m>\R</m>) is a subring of <m>\R^{\R}</m> (the
+              ring of all functions <m>\R</m> to <m>\R</m>).
+              For more on this, see <xref ref="rmk-closure"/>.
+          </p>
+      </statement>
+  </example>
+ 
+  <example xml:id="eg-2Zring">
+      <statement>
+          <p>
+              Consider the set of even integers, which we'll denote as <m>2\Z</m>
+              here.
+              This notation means that the set contains <m>2</m> times every
+              integer, which is precisely the set of even integers.
+              This is a commutative ring (although it doesn't have an identity).
+              Why?
+              Well, by the Second Subring Test, we simply need to show that the
+              product, and difference of any even integers is again even.
+              I bet you ALL did that in your Fundamentals class, so I'm not going
+              to have you do it again.
+              If you somehow haven't, though, you should.
+          </p>
+      </statement>
+  </example>
+ 
+  <question>
+      <statement>
+          <p>
+              Which rings from <xref ref="ch-rings"/> could you show are rings
+              with less work using either <xref ref="thm-subringtest1"/> or
+              <xref ref="thm-subringtest2"/>?
+          </p>
+      </statement>
+  </question>
+
+<exercises xml:id="exercises-subrings">
+<exercise number="5.A">
+    <statement>
+      <p>
+                Complete the missing parts above.
+                They're listed below to help you out!
+                <ol>
+                    <li>
+                        <p>
+                            Explain (briefly) the answer to the question in
+                            <xref ref="eg-trivialsubrings"/>.
+                            That is, explain why <m>\{0\}</m> and <m>R</m> are always
+                            subrings of a given ring <m>R</m>, and do so as succinctly as
+                            you can.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Fill in the missing part of the proof of
+                            <xref ref="thm-subringtest1"/>, namely (AId).
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Prove <xref ref="thm-subringtest2"/>.
+                            As a hint, the First Subring Test may or may not make your work
+                            easier.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            If you aren't comfortable with the fact that the product and
+                            difference of two even integers is again even, prove those two
+                            facts.<fn>I suspect most of you will skip this.</fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Go back to your <xref ref="ch-rings"/> exercises and simplify
+                            any proofs that you can using either
+                            <xref ref="thm-subringtest1"/> or
+                            <xref ref="thm-subringtest2"/>.<fn>This exercise should not appear explicitly in your portfolio.</fn>
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="5.B" xml:id="ex-subringegs">
+    <statement>
+      <p>
+                Here are some (non-)examples of subrings, along with questions to answer.
+                You may wish to appeal to work done earlier.
+                <!--As a side note about \LaTeX{}, if you'd like to learn to make more complex \LaTeX{} documents with chapters in separate files and internal references created automatically, I'd be happy to share the \TeX{} code for the first few chapters with you, and can help explain it as well. Just holler!-->
+                <ol>
+                    <li>
+                        <p>
+                            Generalizing <xref ref="eg-2Zring"/> is fairly easy.
+                            Let <m>n\Z</m> denote the set of all integers which are
+                            multiples of <m>n</m>.
+                            Equivalently (and you should think about why this is
+                            equivalent), <m>n\Z</m> can be defined as the set that results
+                            from multiplying all integers by <m>n</m>.
+                            Is <m>n\Z</m> a subring of <m>\Z</m> for all <m>n\in\Z</m>?
+                            For which values of <m>m</m> and <m>n</m> is
+                            <m>m\Z\subseteq n\Z</m>?
+                            When containment holds, is <m>m\Z</m> a subring of <m>n\Z</m>?
+                        </p>
+                    </li>
+      
+                    <li xml:id="ex-subringsofmatrixring">
+                        <p>
+                            We know that the set of all two-by-two matrices with entries in
+                            <m>\R</m> is a non-commutative ring with identity, and that it's
+                            denoted <m>M_{2}(\R)</m>.
+                            Find at least three subrings of this ring and three subsets
+                            which are not subrings.
+                            Please ensure that your examples are sufficiently different to
+                            be of some interest.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Let <m>K</m> be a
+                            field<fn>It may help to have a few fields in mind when this is said. Good go-to examples include <m>\Q</m>, <m>\R</m>, and <m>\C</m>, also <m>\Z_{p}</m> with <m>p</m> prime.</fn>.
+                            Is <m>K[X]</m> a subring of <m>K[[X]]</m>?
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="5.C">
+    <statement>
+      <p>
+                For each subset of a ring, state if it is a subring.
+                If it is, prove it it.
+                If it isn't, state which element(s) of the larger set you would also need to
+                include in the subset to make it a ring.
+                <ol>
+                    <li>
+                        <p>
+                            The set of <em>odd</em> integers in <m>\Z</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            The subset <m>\{a+bi:a,b\in \Z\}</m> of the ring <m>\C</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            The subset <m>\Z\cup\{\frac{1}{2}\}</m> of the ring <m>\Q</m>.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+            <p>
+                For each statement, prove that it is true or give a counter-example to show
+                that it is false.
+                <ol>
+                    <li>
+                        <p>
+                            If <m>S</m> is a subring of <m>R</m> and <m>R</m> is
+                            commutative, then <m>S</m> is commutative.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            If <m>S</m> is a subring of <m>R</m> and <m>R</m> is
+                            non-commutative, then <m>S</m> is non-commutative.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            If <m>S</m> is a subring of <m>R</m> and <m>R</m> has
+                            zerodivisors, then <m>S</m> has zerodivisors.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            If <m>S</m> is a subring of <m>R</m> and <m>S</m> (the subring)
+                            is an integral domain, then <m>R</m> is too.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+</exercises>
+
+</chapter>

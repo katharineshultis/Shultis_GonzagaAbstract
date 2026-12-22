@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-quotientrings" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Quotient Rings</title><!--Chapter 7-->
+
+  <p>
+        The learning outcomes for this chapter are to...
+        <ul>
+            <li>
+                <p>
+                    ...state the definition of a quotient ring.
+                </p>
+            </li>
+  
+            <li>
+                <p>
+                    ...give several examples of quotient rings.
+                </p>
+            </li>
+  
+            <li>
+                <p>
+                    ...explain why quotient rings are rings.
+                </p>
+            </li>
+  
+            <li>
+                <p>
+                    ...understand why ideals are the necessary type of subring to
+                    <q>mod out</q> by.
+                </p>
+            </li>
+        </ul>
+    </p>
+    <p>
+            In the last chapter, we learned about ideals of a ring.
+            These are special subrings which allow us to <q>mod out</q> or
+            <q>factor out</q> by them to obtain new rings.
+            Obtaining a longer list of rings and ways to create new rings is helpful if
+            your goal is to understand rings in general.
+            Let's get going with the definitions.
+        </p>
+    
+        <definition>
+            <statement>
+                <p>
+                    Let <m>R</m> be a ring and <m>I</m> an ideal of <m>R</m>.
+                    The <alert>cosets</alert> of <m>I</m> are the equivalence classes
+                    defined by the equivalence relation from
+                    <xref ref="thm-idealcosets"/>.
+                    That is, the cosets are the sets
+                    <md>
+                        r+I=[r]=\overline{r}=\{s\in R\mid s\sim r\}
+                    </md>
+                    for <m>r\in R</m>.
+                    For a coset <m>[r]</m> of <m>I</m>, we say that <m>r</m> is a
+                    <alert>coset representative</alert> of <m>[r]</m>.
+                </p>
+            </statement>
+        </definition>
+    
+        <remark>
+            <p>
+                Remember that since <m>I</m> is an ideal of <m>R</m>, we know that the
+                cosets partition the ring <m>R</m>.
+                So if <m>r_{1}+I=r_{2}+I</m>, then <m>r_{1}-r_{2}\in I</m>.
+            </p>
+        </remark>
+    
+        <remark>
+            <p>
+                Note that the notation <m>r+I</m> for the coset of <m>r</m> in
+                <m>R/I</m> is actually sort of brilliant as the set of elements
+                <m>r+I</m> can be described as those that can be written as <m>r+a</m>
+                with <m>a\in I</m>.
+                Here's justification of that, which you should make sure you understand
+                so you are fluent in all of them and able to use the most useful
+                expression for the given context:
+                <md alignment="align">
+                    <mrow>r+I&amp;= \{s\in R\mid s\sim r\}</mrow>
+                    <mrow>&amp;= \{s\in R\mid s-r\in I\}</mrow>
+                    <mrow>&amp;= \{s\in R\mid s-r=a\text{ for some }a\in I\}</mrow>
+                    <mrow>&amp;= \{s\in R\mid s=r+a\text{ for some }a\in I\}</mrow>
+                    <mrow>&amp;= \{r+a\mid a\in I\}.</mrow>
+                </md>
+            </p>
+        </remark>
+    
+        <theorem xml:id="thm-quotientrings">
+            <statement>
+                <p>
+                    Let <m>R</m> be a ring, <m>I</m> an ideal of <m>R</m>, and define
+                    addition and multiplication on the cosets of <m>I</m> via
+                    <m>(r+I)\cdot(s+I)=rs+I</m> and
+                    <m>(r+I)+(s+I)=(r+s)+I</m>.<fn>If you prefer the equivalence class notation, this is <m>[r]\cdot[s]=[rs]</m> and <m>[r]+[s]=[r+s]</m> or <m>\overline{r}\cdot\overline{s}=\overline{rs}</m> and <m>\overline{r}+\overline{s}=\overline{r+s}</m>.</fn>
+                    With these operations, the set of cosets is a ring.
+                </p>
+            </statement>
+        </theorem>
+    
+        <proof>
+            <p>
+                We need to show first that these operations are well-defined, and then
+                go through the list of conditions for a set with two operations to be a
+                ring.
+                The well-defined part comes in that the operations are defined on coset
+                representatives and there are (typically) many representatives that
+                could be chosen for a given coset.
+                The proposed operations would not be operations if the output depended
+                on which representative is chosen.
+                We'll do some of this together and leave parts for the portfolio.
+                First, suppose <m>[r]=[s]</m> and <m>[a]=[b]</m>.
+                In order to show that the operations are well-defined, we must show that
+                <m>[r+a]=[s+b]</m> and <m>[ra]=[sb]</m>, i.e.
+                that <m>(r+a)-(s+b), ra-sb\in I</m>.
+                As <m>[r]=[s]</m> and <m>[a]=[b]</m>, we know that <m>r-s,a-b\in I</m>.
+                Then, for addition, we have:
+                <md alignment="align">
+                    <mrow>(r+a)-(s+b)&amp;= (r+a)+-(s+b)&amp;\text{change of notation}</mrow>
+                    <mrow>&amp;=(r+a)+(-s+-b)&amp;\text{by Exercise \ref{ex:negations}\ref{ex:distneg}}</mrow>
+                    <mrow>&amp;=((r+a)+-s)+-b&amp;\text{by additive associativity}</mrow>
+                    <mrow>&amp;=(r+(a+-s))+-b&amp;\text{by additive associativity}</mrow>
+                    <mrow>&amp;=(r+(-s+a))+-b&amp;\text{by additive commutativity}</mrow>
+                    <mrow>&amp;=((r+-s)+a)+-b&amp;\text{by additive associativity}</mrow>
+                    <mrow>&amp;=(r+-s)+(a+-b)&amp;\text{by additive associativity}</mrow>
+                    <mrow>&amp;=(r-s)+(a-b)&amp;\text{change of notation}</mrow>
+                </md>
+                which is an element of <m>I</m> as <m>I</m> is closed under addition and
+                both <m>r-s</m> and <m>a-b</m> are elements of <m>I</m>.
+                Hence, <m>[r+a]=[s+b]</m>, meaning that addition is well-defined.
+                Similarly, for multiplication, we
+                have:<fn>You'll notice I've not included as many steps here as I did above. You should make sure you can follow along with one property at a time and begin careful with using them correctly until you get more comfortable doing such manipulations quickly.</fn>
+                <md alignment="align">
+                    <mrow>(ra)-(sb)&amp;=ra-sa+sa-sb&amp;\text{adding a ``fancy'' 0}</mrow>
+                    <mrow>&amp;=(r-s)a+s(a-b)&amp;\text{distributive property}</mrow>
+                </md>
+                which is an element of <m>I</m> as <m>r-s,a-b\in I</m> and <m>I</m> is
+                closed under addition and under multiplication by elements of <m>R</m>.
+                Thus, both operations are well-defined, i.e.
+                are actually operations and we can start the rest of our proof.
+                Here, we need to run through the axioms:
+                <dl>
+                    <li>
+                        <title>(Ass)</title>
+    
+                        <p>
+                            I'll leave this one for you.
+                        </p>
+                    </li>
+    
+                    <li>
+                        <title>(CA)</title>
+    
+                        <p>
+                            This one too.
+                        </p>
+                    </li>
+    
+                    <li>
+                        <title>(Dist)</title>
+    
+                        <p>
+                            Let's do this one together.
+                            Let <m>[a],[b],[c]</m> be elements of <m>R/I</m>, i.e.
+                            cosets of <m>I</m>.
+                            Then,
+                            <md alignment="align">
+                                <mrow>[a]\cdot\left([b]+[c]\right)&amp;=[a]\cdot[b+c]&amp;\text{by definition of addition in }R/I</mrow>
+                                <mrow>&amp;=[a(b+c)]&amp;\text{by definition of multiplication in }R/I</mrow>
+                                <mrow>&amp;=[ab+ac]&amp;\text{because the distributive law holds in }R</mrow>
+                                <mrow>&amp;=[ab]+[ac]&amp;\text{by definition of addition in }R/I</mrow>
+                                <mrow>&amp;=[a]\cdot[b]+[a]\cdot[c]&amp;\text{by definition of multiplication in }R/I.</mrow>
+                            </md>
+                            A similar argument holds to show that
+                            <m>\left([a]+[b]\right)\cdot[c]=[a]\cdot[c]+[b]\cdot[c]</m>.
+                        </p>
+                    </li>
+    
+                    <li>
+                        <title>(AId)</title>
+    
+                        <p>
+                            Consider the element <m>[0]\in R/I</m> where <m>0</m> is the
+                            additive identity of <m>R</m>.
+                            For any <m>[a]\in R/I</m>, we have <m>[a]+[0]=[a+0]=[a]</m>
+                            as <m>a+0=a</m> in <m>R</m>.
+                            Also, addition is commutative, so <m>[a]+[0]=[0]+[a]</m> for
+                            all <m>[a]\in R/I</m>.
+                            Thus, <m>[0]</m> is the additive identity in <m>R/I</m>.
+                        </p>
+                    </li>
+    
+                    <li>
+                        <title>(AInv)</title>
+    
+                        <p>
+                            I'll leave this for you to do too.
+                        </p>
+                    </li>
+                </dl>
+            </p>
+        </proof>
+    
+        <definition>
+            <statement>
+                <p>
+                    A <alert>quotient ring</alert> is a ring formed as in
+                    <xref ref="thm-quotientrings"/>.
+                    In particular, if <m>R</m> is a ring and <m>I</m> is an ideal of
+                    <m>R</m>, then <xref ref="thm-quotientrings"/> describes the
+                    quotient ring which is denoted <m>R/I</m> and pronounced
+                    <q>R mod I.</q>
+                </p>
+            </statement>
+        </definition>
+    
+        <example>
+            <statement>
+                <p>
+                    We can do this with any ring and any ideal of that ring.
+                    For instance, in <m>\Q[X,Y]/(X^{2},Y^{2})</m>, the coset
+                    representatives all look like
+                    <m>\overline{a}=a_{0}+a_{1}X+a_{2}Y+a_{3}XY+(X^{2},Y^{2})</m> with
+                    <m>a_{i}\in\Q</m>.
+                    To add, we see that
+                    <md alignment="align">
+                        <mrow>\overline{a}+\overline{b}&amp;=[a_{0}+a_{1}X+a_{2}Y+a_{3}XY+(X^{2},Y^{2})]+[b_{0}+b_{1}X+b_{2}Y+b_{3}XY+(X^{2},Y^{2})]</mrow>
+                        <mrow>&amp;=(a_{0}+b_{0})+(a_{1}+b_{1})X+(a_{2}+b_{2})Y+(a_{3}+b_{3})XY+(X^{2},Y^{2}).</mrow>
+                    </md>
+                    For multiplication,
+                    <md alignment="align">
+                        <mrow>\overline{a}\cdot\overline{b}&amp;=[a_{0}+a_{1}X+a_{2}Y+a_{3}XY+(X^{2},Y^{2})]\cdot[b_{0}+b_{1}X+b_{2}Y+b_{3}XY+(X^{2},Y^{2})]</mrow>
+                        <mrow>&amp;=(a_{0}b_{0})+(a_{0}b_{1}+a_{1}b_{0})X+(a_{0}b_{2}+a_{2}b_{0})Y+(a_{0}b_{3}+a_{1}b_{2}+a_{2}b_{1}+a_{3}b_{0})XY+(X^{2},Y^{2}).</mrow>
+                    </md>
+                </p>
+            </statement>
+        </example>
+    
+        <example xml:id="eg-polyringisomclx">
+            <statement>
+                <p>
+                    Certainly <m>\R[X]/(X^{2}+1)</m> is a quotient ring.
+                    What do its coset representatives look like?
+                    What does addition and multiplication look like?
+                </p>
+            </statement>
+        </example>
+
+<exercises xml:id="exercises-quotientrings">
+<exercise number="7.A">
+    <statement>
+      <p>
+                Complete the missing parts above.
+                They're listed below to help you out!
+                <ol>
+                    <li xml:id="ex-quotientringsbasics">
+                        <p>
+                            Show the remaining parts of <xref ref="thm-quotientrings"/>:
+                            Both operations are associative, addition is commutative, and
+                            every element has an additive inverse.
+                        </p>
+                    </li>
+      
+                    <li xml:id="ex-polyringisomclx">
+                        <p>
+                            Explain why a generic coset representative of
+                            <m>\R[X]/(X^{2}+1)</m> has the form <m>a+bX+I</m> where
+                            <m>a,b\in\R</m> and <m>I=(X^{2}+1)</m>.
+                            Then, use <alert>this form</alert> to give the sum and product
+                            of two generic coset representatives
+                            <alert>in the same form</alert>.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="7.B">
+    <statement>
+      <p>
+                Here are some basics of quotient rings.
+                Each problem has its own directions.
+                <ol>
+                    <li>
+                        <p>
+                            What if <m>I</m> is simply a subring of <m>R</m> and not an
+                            ideal?
+                            What could go wrong?
+                            Is <m>R/I</m> a ring in that case?
+                            Here's a strategy for answering these questions: Find where in
+                            the proof that <m>R/I</m> is a ring we used the fact that
+                            <m>I</m> is an ideal, and then use an example of a ring and a
+                            subring which is not an ideal to explore that aspect of a
+                            potential quotient ring.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Convince yourself that <m>\Z/n\Z</m> is now a reasonable thing
+                            to call the ring <m>\Z_{n}</m>.
+                            Use the work we've done in <xref ref="ch-ideals"/> and
+                            <xref ref="ch-quotientrings"/> to explain as succinctly as you
+                            can why <m>\Z/n\Z</m> is a ring.
+                            While this is a MUCH simpler argument than the one you gave in
+                            <xref ref="ch-field"/> or <xref ref="ch-rings"/> you MAY NOT go
+                            back and <em>simplify</em> your work there using this.
+                            However, understanding the work done there may now be easier and
+                            you may be able to improve your proof with this newfound
+                            understanding.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            What do the coset representatives for <m>\Z[X]/I</m> with
+                            <m>I=(X^{2})</m> and <m>I=(2,X^{2})</m> look like?
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="7.C">
+    <statement>
+      <p>
+                Let <m>M_{2}(\Z)</m> denote the ring of two by two matrices with integer
+                entries and let <m>2 M_{2}(\Z)</m> denote the set of two by two matrices
+                with even integer entries.
+                It is a fact (that you may use without proof) that <m>2 M_{2}(\Z)</m> is an
+                ideal of <m>M_{2}(\Z)</m>.
+                In fact, it is the ideal generated by
+                <m>\left[\begin{array}{cc}2 &amp; 0\\ 0 &amp; 0\end{array}\right]</m>,
+                <m>\left[\begin{array}{cc}0 &amp; 2\\0 &amp; 0\end{array}\right]</m>,
+                <m>\left[\begin{array}{cc}0 &amp; 0\\2 &amp; 0\end{array}\right]</m>, and
+                <m>\left[\begin{array}{cc}0 &amp; 0\\ 0 &amp; 2\end{array}\right]</m>.
+                What do the elements of the quotient ring <m>M_{2}(\Z)/2 M_{2}(\Z)</m> look
+                like?
+                Are they the same or different from the elements of the matrix ring
+                <m>M_{2}(\Z/2\Z)</m>?
+            </p>
+    </statement>
+</exercise>
+<exercise number="7.D">
+    <statement>
+      <p>
+          In Exercise <xref ref="ex-idealsmissingbits"/>
+          <xref ref="ex-trivialideals"/> you explained why <m>R</m> and <m>(0)</m>
+          were both ideals of any ring <m>R</m>.
+          Convince yourself that <m>R/R</m> looks an awful lot like the ring
+          <m>\{0\}</m> and that <m>R/(0)</m> looks an awful lot like the ring
+          <m>R</m>.
+          Describe the difference between <m>R/R</m> and <m>\{0\}</m> and the
+          difference between <m>R/(0)</m> and <m>R</m>.
+          This is not expected to be a formal proof.
+          We'll come back to this idea soon.
+            </p>
+    </statement>
+</exercise>
+</exercises>
+
+</chapter>

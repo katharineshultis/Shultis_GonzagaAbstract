@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-SpecialRingElements" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Special Ring Elements</title><!--Chapter 4-->
+
+<p>
+    The learning outcomes for this chapter are to...
+    <ul>
+        <li>
+            <p>
+                ...state the definition of various special elements in rings.
+            </p>
+        </li>
+
+        <li>
+            <p>
+                ...give several examples of special ring elements.
+            </p>
+        </li>
+
+        <li>
+            <p>
+                ...describe some connections between different types of special
+                ring elements.
+            </p>
+        </li>
+    </ul>
+</p>
+
+<p>
+    Here's a bunch of definitions involving <q>special</q> elements of rings.
+    Examples of all of these will follow.
+</p>
+
+<definition>
+    <statement>
+        <p>
+            Let <m>R</m> be a ring.
+            <ul>
+                <li>
+                    <p>
+                        We say that <m>a\in R\setminus\{0\}</m> is a
+                        <alert>zerodivisor</alert> if there is some
+                        <m>b\in R\setminus\{0\}</m> such that <m>ab=0</m> or
+                        <m>ba=0</m>.
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        We say that <m>a\in R</m> is <alert>nilpotent</alert> if
+                        there exists some <m>n\in\N</m> such that
+                        <m>a^{n}=0</m>.
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        We say that <m>e\in R</m> is an
+                        <alert>idempotent</alert> if <m>e^{2}=e</m>.
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        If <m>R</m> has an identity, denoted <m>1</m>, we say an
+                        element <m>u\in R</m> is a <alert>unit</alert> if there
+                        is an element <m>u'\in R</m> such that <m>uu'=u'u=1</m>.
+                        It should come as no surprise that we say <m>u'</m> is
+                        the <alert>inverse</alert> of the unit <m>u</m>.
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        If <m>R</m> is a commutative ring with identity
+                        <m>1\neq 0</m> and no zerodivisors, we say <m>R</m> is
+                        an <alert>integral domain</alert>.
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        If <m>R</m> is an integral domain, we say a nonzero
+                        element <m>p\in R</m> is <alert>prime</alert> if
+                        <m>p</m> is not a unit and <m>p\mid ab</m>
+                        implies<fn>Note that our definition of divides extends to a more general ring, <m>R</m>: For <m>a,b\in R</m> with <m>a\neq 0</m>, we say <m>a</m> <alert>divides</alert> <m>b</m> if there is some <m>c\in R</m> such that <m>b=ac</m>.</fn>
+                        <m>p\mid a</m> or <m>p\mid b</m>.
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        If <m>R</m> is an integral domain, we say a nonzero
+                        element <m>p\in R</m> is <alert>irreducible</alert> if
+                        <m>p</m> is not a unit and <m>p=ab</m> implies <m>a</m>
+                        or <m>b</m> is a unit.
+                    </p>
+                </li>
+            </ul>
+        </p>
+    </statement>
+</definition>
+
+<remark>
+    <p>
+        Note several things:
+        <ul>
+            <li>
+                <p>
+                    It would be silly to include zero as a zerodivisor.
+                    Recall that <m>0a=a0=0</m> for every <m>a\in R</m>.
+                </p>
+            </li>
+
+            <li>
+                <p>
+                    Every nilpotent element is a zerodivisor.
+                </p>
+            </li>
+
+            <li>
+                <p>
+                    In a ring with identity, an element cannot simultaneously be
+                    a unit and a zerodivisor.
+                    Why?
+                </p>
+            </li>
+
+            <li>
+                <p>
+                    In any ring with identity, <m>1</m> is both an idempotent
+                    and a unit.
+                    In any ring, <m>0</m> is an idempotent.
+                </p>
+            </li>
+
+            <li>
+                <p>
+                    Every nonzero element in a field is a unit.
+                </p>
+            </li>
+        </ul>
+    </p>
+</remark>
+<example>
+    <statement>
+        <p>
+            The integers are an integral domain, as are <m>\Z[X]</m> and
+            <m>\Z[[X]]</m>.
+        </p>
+    </statement>
+</example>
+
+<example>
+    <statement>
+        <p>
+            Consider the ring <m>M_{2}(\R)</m>.
+            In Exercise <xref ref="ex-ringzds"/>, you found some zerodivisors in
+            this ring.
+            If you didn't do that problem, here's some:
+            <m>\left[\begin{array}{cc}1 &amp; 0\\ 0 &amp; 0\end{array}\right]</m> and
+            <m>\left[\begin{array}{cc}0 &amp; 0\\1 &amp; 0\end{array}\right]</m>.
+            And here's a more interesting pair:
+            <m>\left[\begin{array}{cc}1&amp;2\\3&amp;6\end{array}\right]</m> and
+            <m>\left[\begin{array}{cc}3&amp;-1\\15&amp;-5\end{array}\right]</m>.
+            Is <m>\left[\begin{array}{cc}1&amp;2\\3&amp;4\end{array}\right]</m> a
+            zerodivisor?
+        </p>
+    </statement>
+</example>
+
+<example>
+    <statement>
+        <p>
+            Consider the ring <m>\Z_{8}</m>.
+            Here, <m>[2]\neq[0]</m>.
+            However,
+            <md>
+                [2]^{3}=[2]\cdot[2]\cdot[2]=[2\cdot2\cdot2]=[8]=[0]
+            </md>
+            so <m>[2]</m> is nilpotent and a zerodivisor.
+            Also, <m>[3]\neq[1]</m> is a unit.
+            Indeed, <m>[3]\cdot[3]=[9]=[1]</m>.
+            So more is true: the element <m>[3]</m> is its own inverse in this
+            ring.
+            What other elements of <m>\Z_{8}</m> are units?
+            What other elements of <m>\Z_{8}</m> are nilpotent?
+            What other elements of <m>\Z_{8}</m> are zerodivisors?
+        </p>
+    </statement>
+</example>
+
+<example>
+    <statement>
+        <p>
+            <!--	Consider $R=M_2(\bz)$ which contains the matrix $E=\bmx{cc}1&0\\0&0\emx$. This element of $R$ is an idempotent. Indeed, \[E^2=\bmx{cc}1&0\\0&0\emx\bmx{cc}1&0\\0&0\emx=\bmx{cc}1&0\\0&0\emx=E.\] So we know that there exist ``nontrivial'' idempotents.-->Let
+            <m>X</m> be a set and let <m>R=\mathcal{P}(X)</m> be the power set
+            of <m>X</m>.
+            Define addition and multiplication on <m>R</m> via
+            <m>A+B=A\triangle B=(A\setminus B)\cup(B\setminus A)</m> and
+            <m>A\cdot B=A\cap B</m> for all <m>A,B\in R</m>.
+            It is a fact that with these operations, <m>R</m> is a
+            ring.<fn>The details require tedious set proofs, which I'd like to spare you from doing (unless you really want to, in which case, assuming you did (2.C) and therefore don't need to do (3.C), you may choose to prove this is a ring for a third problem in the rings chapter in addition to (3.A) and (3.B) - let's call it (3.F)).</fn>
+            In this ring, every element is an idempotent since
+            <m>A\cdot A=A\cap A=A</m> for every set <m>A</m>.
+            Thus, we know that there exist nontrivial idempotents.
+        </p>
+    </statement>
+</example>
+
+<exercises xml:id="exercises-SpecialRingElements">
+<exercise number="4.A">
+    <statement>
+      <p>
+                Complete the missing parts above.
+                They're listed below to help you out!
+                <ol>
+                    <li>
+                        <p>
+                            Let <m>R</m> be a ring with identity <m>1\neq 0</m> and
+                            <m>a\in R</m>.
+                            Assume that <m>a</m> is both a unit and a zerodivisor, that is,
+                            there are elements <m>a',b\in R</m> such that <m>aa'=a'a=1</m>
+                            and <m>ab=0</m> or <m>ba=0</m>.
+                            Show that either possibility (<m>ab=0</m> or <m>ba=0</m>)
+                            results in a contradiction.
+                            Your final product here should be a proof (by contradiction)
+                            that no element of a ring with identity <m>1\neq 0</m> can be
+                            simultaneously a unit and a zerodivisor.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Is
+                            <m>A=\left[\begin{array}{cc}1&amp;2\\3&amp;4\end{array}\right]</m>
+                            a zerodivisor in the ring
+                            <m>M_{2}(\R)</m>?<fn>It is possible that the easiest strategy is to use the previous part of this exercise and first check if <m>A</m> is a unit.</fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Which elements of <m>\Z_{8}</m> are units?
+                            Which are nilpotent?
+                            Which are zerodivisors?
+                            Which are idempotents?
+                            Are there non-nilpotent zerodivisors in <m>\Z_{8}</m>?
+                            Are there any interesting idempotents?
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="4.B"  xml:id="ex-negations">
+    <statement>
+      <p>
+                Here are some fairly straight-forward things to prove about elements in
+                rings.
+                Throughout <m>R</m> is a ring.
+                As a general hint, note that from the exercises in
+                <xref ref="ch-Operations"/>, we know that inverses are unique.
+                Thus, if we wish to show that some expression, say <m>y</m> is the additive
+                inverse of some expression, say <m>x</m>, then it suffices to show that
+                <m>x+y=0</m>.
+                Additionally, note that you may (and probably should) use previous parts to
+                prove some of the later parts of this exercise.
+                <ol>
+                    <li>
+                        <p>
+                            For any <m>a,b\in R</m>, we have
+                            <m>-(a+b)=-a+-b</m>.<fn>Please be careful here! This is not a simple application of the distributive property. Instead, the hint is encouraging you to show that <m>(a+b)+(-a+-b)=0</m>.</fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            For any <m>a,b\in R</m>, we have
+                            <m>(-a)b=a(-b)=-(ab)</m>.<fn>To show the second equality, the hint is indicating that you should prove <m>a(-b)+ab=0</m> in order to show that <m>a(-b)=-(ab)</m>.</fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            For any <m>a,b\in R</m>, we have <m>(-a)(-b)=ab</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            In a ring with identity, <m>-a=(-1)a</m> for every
+                            <m>a\in R</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            In a ring with identity, <m>(-1)^{2}=1</m>.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="4.C">
+    <statement>
+      <p>
+                Let <m>R</m> be an integral domain.
+                Prove that if <m>p\in R</m> is prime, then <m>p</m> is irreducible.
+                As a hint, this should mostly follow from the definitions: prime, divides,
+                and integral domain together (and probably in that order) give that <m>p</m>
+                is irreducible.
+            </p>
+    </statement>
+</exercise>
+<exercise number="4.D">
+    <statement>
+      <p>
+                Let <m>R</m> be a ring such that every element of <m>R</m> is an idempotent.
+                Prove that <m>a+a=0</m> for every <m>a\in R</m>.
+                As a hint, try fixing some <m>a\in R</m> and looking at the square of
+                <m>a+a</m>.
+                Use the definition of an idempotent and some algebraic manipulations to show
+                that <m>a+a=0</m>.
+            </p>
+    </statement>
+</exercise>
+<exercise number="4.E">
+    <statement>
+      <p>
+                Let <m>R</m> be a commutative ring and <m>a,b\in R</m> be nilpotent
+                elements.
+                Show that <m>a+b</m> is also nilpotent.
+                As a hint, try looking at smaller examples.
+                For instance, if you know <m>a^{2}=0</m> and <m>b^{3}=0</m>, can you find a
+                power <m>n</m> such that <m>(a+b)^{n}=0</m>.
+                Also, you may use (although it may or may not help <em>you</em>) the
+                binomial formula for expressing powers of a sum:
+                <md>
+                    (a+b)^{n}=\sum_{k=0}^{n}\left(\begin{matrix}n\\k\end{matrix}\right)a^{k}b^{n-k}
+                </md>
+                where
+                <m>\displaystyle\left(\begin{matrix}n\\k\end{matrix}\right)=\frac{n!}{k!(n-k)!}</m>.
+            </p>
+    </statement>
+</exercise>
+</exercises>
+
+</chapter>
