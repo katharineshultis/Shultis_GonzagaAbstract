@@ -23,7 +23,7 @@
     <xi:include href="./ch09-RingIsomorphismTheorems.ptx" />
     <xi:include href="./ch10-TheIntegers.ptx" />
     <xi:include href="./ch11-WhatIsAGroup.ptx" />
-    <xi:include href="./ch-Subgroups.ptx" />
+    <!-- <xi:include href="./ch-Subgroups.ptx" /> -->
     <!-- <xi:include href="./ch-NormalSubgroups.ptx" /> -->
     <!-- <xi:include href="./ch-QuotientGroups.ptx" /> -->
     <!-- <xi:include href="./ch-GroupHomomorphisms.ptx" /> -->

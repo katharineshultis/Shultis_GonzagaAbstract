@@ -3,7 +3,441 @@
 <chapter xml:id="ch-RingIsomorphismTheorems" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Ring Isomorphism Theorems</title><!--Chapter 9-->
 
-  <p>
-     See elsewhere for now. More is coming soon, I promise!
-      </p>
+<p>
+    The learning outcomes for this chapter are to...
+    <ul>
+        <li>
+            <p>
+                ...state the definition of ring homomorphisms and isomorphisms.
+            </p>
+        </li>
+
+        <li>
+            <p>
+                ...give several (non)-examples of homomorphisms and
+                isomorphisms.
+            </p>
+        </li>
+    </ul>
+</p>
+
+<p>
+    In this chapter we're going to learn about <q>useful</q> maps between rings.
+    Certainly, I can define a function <m>f:\Z\to2\Z</m> such that <m>f(3)=6</m>
+    and <m>f(n)=0</m> for <m>n\neq 3</m>; however, this isn't a particularly
+    interesting map from the point of view of the ring structure on <m>\Z</m> or
+    <m>2\Z</m>.
+    Here's the main definition of the chapter:
+</p>
+
+<definition>
+    <statement>
+        <p>
+            Let <m>R</m> and <m>S</m> be rings.
+            A function <m>\varphi:R\to S</m> is called a
+            <alert>ring homomorphism</alert> (or simply homomorphism when it's
+            clear we're discussing rings) if for every <m>r_{1},r_{2}\in R</m>,
+            <md>
+                \varphi(r_{1}+r_{2})=\varphi(r_{1})+\varphi(r_{2})\qquad\text{and}\qquad\varphi(r_{1}\cdot r_{2})=\varphi(r_{1})\cdot\varphi(r_{2}).
+            </md>
+        </p>
+    </statement>
+</definition>
+<!-- \begin{rmk}-->
+<!-- 	More colloquial ways to think about the definition of a ring homomorphism include \begin{enumerate*}[label=(\alph*)] \item that homomorphisms preserve the algebraic structure of the object, and \item that you can do the operation and then apply the function, or apply the function and then do the operation. \end{enumerate*}-->
+<!-- \end{rmk}-->
+<remark>
+    <p>
+        The equations above are deceptively simple-looking.
+        If we think of <m>R</m> and <m>S</m> as just sets, then
+        <m>\varphi:R\to S</m> is just a function.
+        But really <m>R</m> and <m>S</m> are rings, with their own definitions
+        of addition and multiplication.
+        We should really call them something like <m>(R,+_{R},\cdot_{R})</m> and
+        <m>(S,+_{S},\cdot_{S})</m>, since <q>plus</q> and <q>times</q> might
+        mean different things depending on which ring you're in.
+        If we add two elements in <m>R</m> then apply <m>\varphi</m> to the
+        result, we have <m>\varphi(r_{1}+_{R}\,r_{2})</m>.
+        On the other hand, if we apply <m>\varphi</m> to the elements first, we
+        get two elements of <m>S</m>, which we can add using <m>+_{S}</m>.
+        This would give us <m>\varphi(r_{1})+_{S}\,\varphi(r_{2})</m>.
+        If these two different-looking elements of <m>S</m> are, in fact, alway
+        the same, we say that <q> <m>\varphi</m> respects addition.</q>
+        Similarly if <m>\varphi(r_{1}\cdot_{R}\,r_{2})</m> always matches
+        <m>\varphi(r_{1})\cdot_{S}\varphi(r_{2})</m>, we say
+        <q> <m>\varphi</m> respects multiplication.</q> So a ring homomorphism
+        is more than just a function between sets.
+        It's a function between rings that respects the operations of those
+        rings.
+        We also sometimes say that <m>\varphi</m>
+        <q>preserves the algebraic structure.</q>
+    </p>
+</remark>
+
+<example xml:id="eg-ZsurjZ-nZ">
+    <statement>
+        <p>
+            Let <m>R=\Z</m> and <m>S=\Z/2\Z</m>.
+            The function <m>\varphi:\Z\to\Z/2\Z</m> given by <m>n\mapsto [n]</m>
+            is a ring homomorphism.
+            Indeed,
+            <md alignment="align">
+                <mrow>\varphi(n+m)&amp;=[n+m]&amp;\text{by definition of }\varphi</mrow>
+                <mrow>&amp;=[n]+[m]&amp;\text{by definition of }+\text{ in }\Z/2\Z</mrow>
+                <mrow>&amp;=\varphi(n)+\varphi(m)&amp;\text{by definition of }\varphi</mrow>
+            </md>
+            and similarly<fn>...although with fewer explanations...</fn>
+            <md>
+                \varphi(nm)=[nm]=[n][m]=\varphi(n)\varphi(m).
+            </md>
+        </p>
+    </statement>
+</example>
+
+<example xml:id="eg-RsurjR-I">
+    <statement>
+        <p>
+            More generally, there is a ring homomorphism <m>R\to R/I</m> for any
+            ring <m>R</m> and ideal <m>I</m> of <m>R</m> given by
+            <m>\varphi(r)=r+I</m>.
+            (Possibly) you should prove this!?
+        </p>
+    </statement>
+</example>
+
+<example xml:id="eg-inclhom">
+    <statement>
+        <p>
+            Also, for any ring <m>R</m> and subring <m>S\subseteq R</m>, there
+            is the <q>natural</q> inclusion map:
+            <md>
+                \iota:S\to R\qquad\text{given by}\qquad s\mapsto s.
+            </md>
+        </p>
+    </statement>
+</example>
+
+<example xml:id="eg-nonringhom">
+    <statement>
+        <p>
+            However, the map <m>\varphi:\Z\to\Z</m> given by <m>n\mapsto 3n</m>
+            is not a ring homomorphism.
+            Why?
+        </p>
+    </statement>
+</example>
+
+<definition>
+    <statement>
+        <p>
+            Recall that a function <m>f:X\to Y</m> is called
+            <ul>
+                <li>
+                    <p>
+                        <alert>injective</alert> if whenever
+                        <m>x_{1},x_{2}\in X</m> with <m>f(x_{1})=f(x_{2})</m>,
+                        then <m>x_{1}=x_{2}</m>,
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        <alert>surjective</alert> if for every <m>y\in Y</m>
+                        there exists an <m>x\in X</m> such that <m>f(x)=y</m>,
+                        and
+                    </p>
+                </li>
+
+                <li>
+                    <p>
+                        <alert>bijective</alert> if it is both injective and
+                        surjective.
+                    </p>
+                </li>
+            </ul>
+        </p>
+    </statement>
+</definition>
+
+<remark>
+    <p>
+        In high school, we referred to injective functions as <q>one-to-one</q>
+        and surjective functions as <q>onto</q>.
+        You could keep using those terms if you want, but the cool kids use the
+        cool terminology.
+    </p>
+</remark>
+
+<definition>
+    <statement>
+        <p>
+            Let <m>R</m> and <m>S</m> be rings.
+            A function <m>\varphi:R\to S</m> is called a
+            <alert>ring isomorphism</alert> (or simply an isomorphism when it is
+            clear we're discussing rings) if <m>\varphi</m> is a bijective
+            homomorphism.
+            When such an isomorphism exists, we say that <m>R</m> and <m>S</m>
+            are <alert>isomorphic</alert>.
+        </p>
+    </statement>
+</definition>
+
+<example xml:id="eg-projsurj">
+    <statement>
+        <p>
+            The homomorphisms in <xref ref="eg-ZsurjZ-nZ"/> and
+            <xref ref="eg-RsurjR-I"/> are surjective homomorphisms as for any
+            <m>r+I</m> in <m>R/I</m>, we know that <m>r\in R</m> and
+            <m>r\mapsto r+I</m>.
+            However, these are typically not injective as there are usually many
+            representatives for each coset.
+        </p>
+    </statement>
+</example>
+
+<example xml:id="eg-inclinj">
+    <statement>
+        <p>
+            The homomorphism in <xref ref="eg-inclhom"/> is an injective
+            homomorphism as <m>\iota(s_{1})=\iota(s_{2})</m> means
+            <m>s_{1}=s_{2}</m> by definition of the map <m>\iota</m>.
+            However, when <m>S</m> is a proper subset of <m>R</m>, <m>\iota</m>
+            is not a surjective map.
+        </p>
+    </statement>
+</example>
+
+<example>
+    <statement>
+        <p>
+            Recall the ring <m>\R[X]/(X^{2}+1)</m> from
+            <xref ref="eg-polyringisomclx"/>,
+            <xref ref="ch-quotientrings"/> 
+            Exercises <xref ref="ex-quotientringsbasics"/>
+            and <xref ref="ex-polyringisomclx"/>.
+            I've discussed this ring with some of you who seemed awfully
+            suspicious that it looked a lot like <m>\C</m>.
+            In fact, these are isomorphic rings!
+            However, the <q>obvious</q> isomorphisms to try:
+            <m>\varphi:\C\to\R[X]/(X^{2}+1)</m> given by
+            <m>a+bi\mapsto[a+bX]</m> or its inverse
+            <m>\psi:\R[X]/(X^{2}+1)\to\C</m> given by <m>[a+bX]\to a+bi</m> are
+            surprisingly tricky to show are well defined bijective
+            homomorphisms.
+            We'll come back to this in the next chapter once we have a few more
+            tools and prove that these rings are isomorphic using said tools.
+        </p>
+    </statement>
+</example>
+
+<remark>
+    <p>
+        Suppose <m>R</m> and <m>S</m> are isomorphic rings.
+        As the isomorphism preserves the additive and multiplicative structures
+        in a bijective way, these two rings are effectively the same.
+        One common strategy in abstract algebra is to replace one structure with
+        another one that is isomorphic.
+    </p>
+</remark>
+
+<exercises xml:id="exercises-ringisos">
+<exercise number="9.A">
+    <statement>
+      <p>
+                Complete the missing parts above.
+                They're listed below to help you out!
+                <ol>
+                    <li>
+                        <p>
+                            Let <m>R</m> be a ring and <m>I</m> an ideal of <m>R</m>.
+                            From <xref ref="eg-RsurjR-I"/>, show that the function
+                            <m>\varphi:R\to R/I</m> given by <m>r\mapsto r+I</m> is a
+                            (surjective) ring
+                            homomorphism.<fn>Note that the surjectivity part was done in <xref ref="eg-projsurj"/>.</fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Let <m>S</m> be a subring of a ring <m>R</m> and <m>\iota</m>
+                            the function from <xref ref="eg-inclhom"/>.
+                            Show that this is indeed an (injective) ring
+                            homomorphism.<fn>Note that the injectivity part was done in <xref ref="eg-inclinj"/>.</fn>
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Show the function <m>\varphi:\Z\to\Z</m> given by
+                            <m>n\mapsto 3n</m> is not a ring homomorphism by providing an
+                            explicit counterexample to one of the properties required.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="9.B" xml:id="ex-homegs">
+    <statement>
+      <p>
+                Here are some (non-)examples of homomorphisms and isomorphisms.
+                Show that each is a homomorphism or is not a homomorphism.
+                For those that are homomorphisms, determine whether or not they're injective
+                or surjective (or bijective).
+                For those that are not homomorphisms, provide an explicit counterexample to
+                one of the properties required of homomorphisms.
+                <ol>
+                    <li>
+                        <p>
+                            The function <m>\varphi:\Z\to3\Z</m> given by
+                            <m>n\mapsto 3n</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            The function <m>\varphi:2\Z\to3\Z</m> given by
+                            <m>2n\mapsto3n</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            The function <m>\varphi:M_{2}(\Z)\to \Z</m> given by
+                            <m>A\mapsto\det A</m>.
+                            That is,
+                            <m>\left[\begin{array}{cc}a &amp; b\\c &amp; d\end{array}\right]\mapsto ad-bc</m>.
+                        </p>
+                    </li>
+      
+                    <li xml:id="ex-evalhom">
+                        <p>
+                            The function <m>\varphi_{a}:\C[X]\to\C</m> given by
+                            <m>p(X)\mapsto p(a)</m> for some <m>a\in\C</m>.
+                            For instance, with <m>a=2</m> and <m>p(X)=X^{2}+4X-5</m>, we
+                            have
+                            <m>\varphi_{a}(p(X))=\varphi_{2}(X^{2}+4X-5)=2^{2}+4\cdot 2-5=7</m>.
+                            Also, for which values of <m>a</m> (if any) does this work?
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            It is a fact that for any rings <m>(R,+_{R},\cdot_{R})</m> and
+                            <m>(T,+_{T},\cdot_{T})</m>, the set <m>P=R\times T</m> with
+                            operations
+                            <m>(r_{1},t_{1})+_{P}(r_{2},t_{2})=(r_{1}+_{R}r_{2},t_{1}+_{T}t_{2})</m>
+                            and
+                            <m>(r_{1},t_{1})\cdot_{P}(r_{2},t_{2})=(r_{1}\cdot_{R} r_{2},t_{1}\cdot_{T} t_{2})</m>
+                            is a
+                            ring.<fn>It is probably worth identifying for yourself the additive identity and inverses to ensure you understand the ring; however, you need not prove this is a ring. The <q>interesting bits</q> all fall out easily from the relevant properties on <m>R</m> and <m>T</m>.</fn>
+                            The function in question is <m>\varphi:R\times T\to R</m> given
+                            by <m>(r,t)\mapsto r</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            The function <m>\varphi:R\times T\to T\times R</m> given by
+                            <m>(r,t)\mapsto (t,r)</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            The function <m>\varphi:\Q\times\Q\to M_{2}(\R)</m> given by
+                            <m>(a,b)\mapsto\left[\begin{array}{cc}a&amp; 0\\0 &amp; b\end{array}\right]</m>.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="9.C" xml:id="ex-homimgs">
+    <statement>
+      <p>
+                In this problem, we'll explore a few additional properties of homomorphisms.
+                Let <m>R</m> and <m>T</m> be rings and <m>\varphi:R\to T</m> a ring
+                homomorphism.
+                <ol>
+                    <li>
+                        <p>
+                            Let <m>0_{R}</m> denote the additive identity in <m>R</m> and
+                            <m>0_{T}</m> denote the additive identity in <m>T</m>.
+                            Then <m>\varphi(0_{R})=0_{T}</m>.
+                            As a hint, it may help to write either <m>0_{R}</m> or a generic
+                            element <m>r</m> in a <q>clever</q> way and then apply
+                            <m>\varphi</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            For any <m>r\in R</m>, we have <m>\varphi(-r)=-\varphi(r)</m>.
+                            Colloquially, this says that
+                        </p>
+      
+                        <blockquote>
+                            <p>
+                                <em> <q>The homomorphic image of the additive inverse of an element is the additive inverse of its homomorphic image.</q> </em>
+                            </p>
+                        </blockquote>
+      
+                        <p>
+                            As a hint, it may help to use the first part of this problem and
+                            the definition and uniqueness of an additive inverse.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="9.D" xml:id="ex-znhoms">
+    <statement>
+      <p>
+                In this problem, we'll explore the homomorphisms between rings of the form
+                <m>\Z/n\Z</m>.
+                <ol>
+                    <li xml:id="notbestst">
+                        <p>
+                            List all the homomorphisms <m>\Z/2\Z\to\Z/4\Z</m>.
+                            As these are both very small rings, one
+                            strategy<fn>...although perhaps not the best strategy...</fn> is
+                            to list all of the possible functions and identify which are
+                            homomorphisms.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            List all the homomorphisms <m>\Z/4\Z\to\Z/2\Z</m>.
+                            As these are both very small rings, one
+                            strategy <fn>
+                                  ...although perhaps not the best strategy...
+                            </fn>
+                            is to list all of the possible functions and identify which are
+                            homomorphisms.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            List all the homomorphisms <m>\Z/2\Z\to\Z/3\Z</m>,
+                            <m>\Z/2\Z\to\Z/5\Z</m> and <m>\Z/2\Z\to\Z/7\Z</m>.
+                            Unlike those in problem <xref ref="notbestst"/>, these are
+                            large enough rings that it is a bad idea here to try and list
+                            all the functions and identify the homomorphisms from that list.
+                            What patterns do you notice here?
+                            You need not prove the patterns hold true, just find at least
+                            one.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+
+</exercises>
+  
+  
 </chapter>

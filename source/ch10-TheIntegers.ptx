@@ -2,8 +2,364 @@
 
 <chapter xml:id="ch-TheIntegers" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>The Integers</title><!--Chapter 10-->
+<p>
+    The learning outcomes for this chapter are to...
+    <ul>
+        <li>
+            <p>
+                ...state all three isomorphism theorems for rings.
+            </p>
+        </li>
 
-  <p>
-     See elsewhere for now. More is coming soon, I promise!
-      </p>
+        <li>
+            <p>
+                ...use the isomorphism theorems in examples.
+            </p>
+        </li>
+
+        <li>
+            <p>
+                ...describe when and explain why there is a need for the step of
+                showing a map is well-defined.
+            </p>
+        </li>
+    </ul>
+</p>
+
+<p>
+    There are three isomorphism theorems (telling us that creating certain
+    algebraic structures always results in isomorphic structures) and they hold
+    for many different kinds of algebraic structures.
+    In this chapter, we'll focus on the ring versions of the theorems.
+    First, we'll need a definition:
+</p>
+
+<definition>
+    <statement>
+        <p>
+            Let <m>R</m> and <m>S</m> be rings and <m>\varphi:R\to S</m> a ring
+            homomorphism.
+            The <alert>kernel</alert> of <m>\varphi</m> is the subset of
+            <m>R</m> defined as
+            <md>
+                \ker(\varphi)=\{r\in R\mid \varphi(r)=0_{S}\}
+            </md>
+            where <m>0_{S}</m> represents the additive identity in <m>S</m>.
+            Also, recall that the <alert>image</alert> of <m>\varphi</m> is the
+            subset of <m>S</m> denoted by <m>\operatorname{im}(\varphi)</m> or
+            <m>\varphi(R)</m> and defined as<fn> Hopefully it is clear to you that these two sets are equal. If so, feel free to use them interchangeably. If not, you should think about why they're equal.</fn>
+            <md>
+                \operatorname{im}(\varphi)=\{\varphi(r)\mid r\in R\}=\{s\in S\mid s=\varphi(r)\text{ for some }r\in R\}. 
+            </md>
+        </p>
+    </statement>
+</definition>
+
+<theorem xml:id="thm-isomthmring1">
+    <title>First Isomorphism Theorem for Rings</title>
+
+    <statement>
+        <p>
+            Let <m>R</m> and <m>S</m> be rings and <m>\varphi:R\to S</m> a ring
+            homomorphism.
+            Then <m>\ker(\varphi)</m> is an ideal of <m>R</m>,
+            <m>\operatorname{im}(\varphi)</m> is a subring of <m>S</m>, and
+            <md>
+                R/\ker(\varphi)\cong \operatorname{im}(\varphi).
+            </md>
+        </p>
+    </statement>
+</theorem>
+
+<remark>
+    <p>
+        We have already abused the notation <q>+</q> by putting it between two
+        things that aren't actually ring elements.
+        We did this when we wrote <m>[a]</m> as <m>a+I</m>.
+        Taken literally, this is nonsense if <m>a</m> is a ring element and
+        <m>I</m> is an ideal (a <em>set</em> of elements).
+        But we just meant
+        <md>
+            a+I=\{a+i:i\in I\}.
+        </md>
+        Similarly, we will further abuse this symbole to <q>add</q> two sets of
+        ring elements <m>A\subseteq R</m> and <m>B\subseteq R</m> by adding
+        every combination of their elements:
+        <md>
+            A+B=\{a+b:a\in A,b\in B\}.
+        </md>
+    </p>
+</remark>
+
+<theorem xml:id="thm-isomthmring2">
+    <title>Second Isomorphism Theorem for Rings</title>
+
+    <statement>
+        <p>
+            Let <m>R</m> be a ring, <m>A,B\subseteq R</m> with <m>A</m> a
+            subring of <m>R</m> and <m>B</m> an ideal of <m>R</m>.
+            Then <m>A+B</m> is a subring of <m>R</m>, <m>B</m> is an ideal of
+            <m>A+B</m>, <m>A\cap B</m> is an ideal of <m>A</m>, and
+            <md>
+                A/(A\cap B)\cong (A+B)/B.
+            </md>
+        </p>
+    </statement>
+</theorem>
+
+<theorem xml:id="thm-isomthmring3">
+    <title>Third Isomorphism Theorem for Rings</title>
+
+    <statement>
+        <p>
+            Let <m>R</m> be a ring, <m>I\subseteq J\subseteq R</m> with <m>I</m>
+            and <m>J</m> ideals of <m>R</m>.
+            Then <m>J/I</m> is an ideal of <m>R/I</m> and
+            <md>
+                (R/I)/(J/I)\cong R/J.
+            </md>
+        </p>
+    </statement>
+</theorem>
+
+<remark>
+    <p>
+        My plan is to walk you through the proofs in the exercises.
+    </p>
+</remark>
+
+<example xml:id="eg-polyringquotientisomclx">
+    <statement>
+        <p>
+            We can use the First Isomorphism Theorem to show that
+            <m>\R[X]/(X^{2}+1)\cong \C</m>.
+            To that end, let <m>R=\R[X]</m> and <m>S=\C</m>.
+            Define a function <m>\varphi:R\to S</m> via
+            <m>\displaystyle\sum_{n=0}^{N} a_{n}X^{n}\mapsto \sum_{n=0}^{N} a_{n}i^{n}</m>,
+            i.e.
+            <m>p(X)\mapsto p(i)</m>.
+            First, note that <m>\varphi</m> is a ring homomorphism by Exercise
+            <xref ref="ex-homegs"/> 
+            <xref ref="ex-evalhom"/>.
+            <!--	\[\varphi(p(X)+q(X))=\left(p(X)+q(X)\right)\Big|_{X=i}=p(i)+q(i)=\varphi(p(X))+\varphi(q(X))\] and-->
+            <!--	\[\varphi(p(X)q(X))=\left(p(X)q(X)\right)\Big|_{X=i}=p(i)q(i)=\varphi(p(X))\varphi(q(X)).\]-->Next,
+            we see that <m>\varphi</m> is a surjective function since for any
+            <m>a+bi\in\C</m>, we have <m>a+bX\in\R[X]</m> and
+            <m>a+bX\mapsto a+bi</m>.
+            Also, <m>X^{2}+1\mapsto i^{2}+1=-1+1=0</m> and so <m>X^{2}+1</m> is
+            in the kernel.
+            As the kernel is an ideal of <m>\R[X]</m>, we know
+            <md>
+                \ker(\varphi)\supseteq(X^{2}+1).
+            </md>
+            To see that these sets are actually equal, we need to show that for
+            any <m>f(X)=a_{0}+a_{1}X+\cdots+a_{N}X^{N}\in\ker\varphi</m>, then
+            <m>f(X)=(X^{2}+1)q(X)</m> for some polynomial <m>q(X)\in\R[X]</m>.
+        </p>
+        <!-- This is easy enough to show for $N$ small; however, I find the full argument showing this to be unenlightening and notationally messy. It boils down to the fact that the coefficient of $X^j$ becomes the coefficient of $i^j$ in the image and we can look at the coefficients based upon the equivalence class of $j$ modulo $4$ (remember $i^0=1$, $i^1=i$, $i^2=&#x2D;1$, $i^3=&#x2D;i$, $i^4=1$, $i^5=i$, etc.). Here's the work for $N=3$:-->
+        <!---->
+        <!-- 	Suppose that $p(X)=aX^3+bX^2+cX+d\in\ker\varphi$ so that $ai^3+bi^2+ci+d=0$ in $\C$. Since $i^2=&#x2D;1$ and $i^3=&#x2D;i$, this simplifies as:-->
+        <!-- 	\[\varphi(p(X))=ai^3+bi^2+ci+d=a(&#x2D;i)+b(&#x2D;1)+ci+d=(a&#x2D;c)i+(d&#x2D;b).\]-->
+        <!-- 	Since $\varphi(p(X))=0$, we know that $a&#x2D;c=0$ and $d&#x2D;b=0$ so that $a=c$ and $b=d$. Hence, we have-->
+        <!-- 	\[p(X)=aX^3+bX^2+cX+d=aX^3+bX^2+aX+b=aX(X^2+1)+b(X^2+1)=(aX+b)(X^2+1)\]-->
+        <!-- 	which shows that $p(X)$ is an element of the ideal $(X^2+1)$ as expected.-->
+        <p>
+            One way to see this is to use a version of the division theorem
+            <xref ref="thm-divthm"/> for polynomials.
+            It says that for any polynomials <m>f</m> and <m>g</m>, there exist
+            polynomials <m>q</m> and <m>r</m> where the degree of <m>r</m> is
+            less than the degree of <m>g</m>, and <m>f=gq+r</m>, or more
+            suggestively,
+            <md>
+                f(X)=g(X)q(X)+r(X).
+            </md>
+            (If you remember polynomial long division, <m>q</m> and <m>r</m> are
+            the <q>quotient</q> and <q>remainder</q> polynomials from this
+            process.)
+        </p>
+
+        <p>
+            First notice that if <m>p(X)=a_{0}+a_{1}X</m> is a
+            degree-one-or-less polynomial, then <m>p(i)=a_{0}+a_{1}i</m> can't
+            be zero, unless <m>p(X)=0</m>.
+            Now suppose <m>f\in \ker(\varphi)</m>.
+            Let's divide <m>f</m> by <m>X^{2}+1</m>.
+            Our remainder <m>r</m> will have degree less than <m>2</m>.
+            <md>
+                f(X)=(X^{2}+1)q(X)+r(X).
+            </md>
+            Plug in <m>i</m> to get
+            <md>
+                f(i)=(i^{2}+1)q(i)+r(i).
+            </md>
+            Since <m>f\in \ker(\varphi)</m>, we know <m>f(i)=0</m>.
+            And <m>i^{2}+1=0</m>.
+            So <m>r(i)=0</m>.
+            But <m>r</m> is a degree-one-or-less polynomial.
+            That means <m>r(X)=0</m>, and we now know that
+            <m>f(X)=(X^{2}+1)q(X)</m>, so <m>f(X)</m> is an element of the ideal
+            <m>(X^{2}+1)</m>.
+            Thus <m>\ker(\varphi)\subseteq (X^{2}+1)</m>, and we have equality.
+        </p>
+
+        <p>
+            Now the First Isomorphism Theorem <xref ref="thm-isomthmring1"/>
+            tells us that
+            <md>
+                \R[X]/(X^{2}+1)=R/\ker(\varphi)\cong \operatorname{im}(\varphi)=\C.
+            </md>
+        </p>
+    </statement>
+</example>
+
+<exercises xml:id="exercises-integers">
+<exercise number="10.A">
+    <statement>
+      <p>
+                Prove the First Isomorphism Theorem for Rings.
+                The steps below should guide your proof.
+                <ol>
+                    <li>
+                        <p>
+                            Show that <m>\ker(\varphi)</m> is an ideal of <m>R</m> (probably
+                            using the ideal test, <xref ref="thm-idealtest"/>).
+                            This tells us that <m>R/\ker(\varphi)</m> is actually a ring
+                            (which we need in order to proceed).
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Show that <m>\operatorname{im}(\varphi)</m> is a subring of <m>S</m> (probably
+                            using one of the subring tests).
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Define the <q>obvious</q> function to use here
+                            <m>f:R/\ker(\varphi)\to \operatorname{im}(\varphi)</m>.
+                            As you may not yet have enough experience to have an instinct as
+                            to what the <q>obvious</q> function is, I'd be happy to have a
+                            whole class discussion about ideas/suggestions that you do have.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Since elements of <m>R/\ker(\varphi)</m> are cosets (and hence
+                            typically have multiple coset representatives), we'll need to
+                            show the function we wrote down is <q>well-defined.</q> That is,
+                            for <m>r+\ker(\varphi)=r'+\ker(\varphi)</m>, we need to show
+                            that <m>f(r+\ker(\varphi))=f(r'+\ker(\varphi))</m>.
+                            If this step fails, that's a good hint that our function in the
+                            previous step is wrong.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Now that we know <m>f</m> is a well-defined function between the
+                            two rings we want to show are isomorphic, we need to show that
+                            <m>f</m> is a ring homomorphism.
+                            This step should be straight-forward.
+                            Use the definition of a homomorphism and the way that <m>f</m>
+                            is defined.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            We also need that <m>f</m> is injective.
+                            As a reminder, to show a function <m>\alpha:X\to Y</m> is
+                            injective, we let <m>x_{1},x_{2}\in X</m> with the assumption
+                            that <m>\alpha(x_{1})=\alpha(x_{2})</m> and use the properties
+                            of <m>X</m> and <m>Y</m> and the definition of the function
+                            <m>\alpha</m> to show that this means <m>x_{1}=x_{2}</m>.
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            We also need that <m>f</m> is surjective.
+                            As a reminder, to show a function <m>\alpha:X\to Y</m> is
+                            surjective, we let <m>y\in Y</m> and use the properties of
+                            <m>X</m> and <m>Y</m> and the definition of the function
+                            <m>\alpha</m> to demonstrate the existence of an element
+                            <m>x\in X</m> such that <m>\alpha(x)=y</m>.
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="10.B">
+    <statement>
+      <p>
+                These two exercises are some basic examples of using the isomorphism
+                theorems.
+                It may help to use <xref ref="eg-polyringquotientisomclx"/> as a guide to
+                using the First Isomorphism Theorem for Rings, i.e.
+                <xref ref="thm-isomthmring1"/>.
+                For the other two Isomorphism Theorems, satisfying the hypotheses suffices.
+                These hypotheses tend to be statements of which objects in question are
+                ideals or subrings of the main ring in
+                question.<fn>I fear these words aren't helpful. Please help me fix them!</fn>
+                <ol>
+                    <li>
+                        <p>
+                            Show <m>M_{2}(\Z)/2M_{2}(\Z)\cong M_{2}(\Z/2\Z)</m>.
+                            Which isomorphism theorem should you use to do this?
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Show <m>\Z_{6}/[2]\Z_{6}\cong\Z_{2}</m>.
+                            Note that <m>[2]\Z_{6}</m> here denotes the ideal generated by
+                            the coset <m>[2]</m> in <m>\Z_{6}=\Z/6\Z</m>.
+                            Which isomorphism theorem should you use to do this?
+                        </p>
+                    </li>
+      
+                    <li>
+                        <p>
+                            Use <xref ref="thm-isomthmring2"/> to show
+                            <m>6\Z/30\Z\cong2\Z/10\Z</m>.
+                            What should you use for <m>R</m>, <m>A</m>, <m>B</m>?
+                        </p>
+                    </li>
+                </ol>
+            </p>
+    </statement>
+</exercise>
+<exercise number="10.C">
+    <statement>
+      <p>
+                Prove the Second Isomorphism Theorem for Rings.
+                To prove it, we'll need to show that <m>A+B</m> is a subring of <m>R</m>,
+                <m>B</m> is an ideal of <m>A+B</m>, and <m>A\cap B</m> is an ideal of
+                <m>A</m>.
+                We'll then need to go about showing the claimed isomorphism holds.
+                To show that isomorphism, we can either appeal to
+                <xref ref="thm-isomthmring1"/>, or write down a function and show it is a
+                (well-defined) bijective homomorphism.
+            </p>
+    </statement>
+</exercise>
+<exercise number="10.D">
+    <statement>
+      <p>
+                Prove the Third Isomorphism Theorem for Rings.
+                To prove it, we'll need to show that <m>J/I</m> is an ideal of <m>R/I</m>.
+                We'll then need to go about showing the claimed isomorphism holds.
+                To show that isomorphism, we can either appeal to
+                <xref ref="thm-isomthmring1"/>, or write down a function and show it is a
+                (well-defined) bijective homomorphism.
+            </p>
+    </statement>
+</exercise>
+</exercises>
+
+
 </chapter>

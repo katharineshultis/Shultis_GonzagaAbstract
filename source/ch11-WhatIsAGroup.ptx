@@ -4,6 +4,414 @@
   <title>What is a Group?</title><!--Chapter 11-->
 
   <p>
-     See elsewhere for now. More is coming soon, I promise!
-      </p>
+        The learning outcomes for this chapter are to...
+        <ul>
+            <li>
+                <p>
+                    ...state the definition of a group.
+                </p>
+            </li>
+  
+            <li>
+                <p>
+                    ...know some basic properties of groups.
+                </p>
+            </li>
+  
+            <li>
+                <p>
+                    ...give several examples of groups.
+                </p>
+            </li>
+        </ul>
+    </p>
+
+<p>
+    Let's jump in headfirst with our definitions:
+</p>
+
+<definition xml:id="defn-group">
+    <statement>
+        <p>
+            A <alert>group</alert> <m>(G,\star)</m> is a set <m>G</m> together
+            with an operation <m>\star</m> such that:
+            <dl>
+                <li>
+                    <title>(Ass)</title>
+
+                    <p>
+                        The operation is associative.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Id)</title>
+
+                    <p>
+                        The operation has an identity element, denoted <m>e</m>.
+                    </p>
+                </li>
+
+                <li>
+                    <title>(Inv)</title>
+
+                    <p>
+                        Every element in <m>G</m> has an inverse with respect to
+                        <m>\star</m>.
+                    </p>
+                </li>
+            </dl>
+        </p>
+    </statement>
+</definition>
+
+<definition xml:id="defn-abelian">
+    <statement>
+        <p>
+            We say that a group <m>(G,\star)</m> is <alert>abelian</alert> if it
+            has the additional property that:
+            <dl>
+                <li>
+                    <title>(Com)</title>
+
+                    <p>
+                        The operation is commutative.
+                    </p>
+                </li>
+            </dl>
+        </p>
+    </statement>
+</definition>
+
+<definition xml:id="defn-ordergroup">
+    <statement>
+        <p>
+            Let <m>G</m> be a group with finitely many elements, say
+            <m>|G|=n</m>.
+            Then <m>G</m> is a <alert>finite group</alert> and the
+            <alert>order</alert> of <m>G</m> is <m>n</m>.
+        </p>
+    </statement>
+</definition>
+
+<remark>
+    <p>
+        We commonly use multiplication or addition notation for groups.
+        Additive notation is most common when a group is abelian and
+        multiplicative notation is standard for a group when it is either known
+        to be non-abelian or when it is unknown whether or not the group is
+        abelian.
+    </p>
+</remark>
+
+<example>
+    <statement>
+        <p>
+            <alert>Every</alert> ring is an abelian group under
+            <alert>addition</alert>.
+            Also, the <em>nonzero elements of a field</em> are a group under
+            <em>multiplication</em>.
+        </p>
+    </statement>
+</example>
+
+<example xml:id="eg-symmetricgroup">
+    <statement>
+        <p>
+            Let <m>n \in \mathbb{N}</m> be fixed and let <m>X_{n}</m> denote the set
+            <m>\{1,2,\ldots,n\}</m>.
+            The set of bijections <m>X_{n}\to X_{n}</m> form a group under the
+            operation of composition.
+            This group is called the
+            <alert>symmetric group on <m>n</m> letters</alert> and denoted
+            <m>S_{n}</m>.
+            What do we need to do in order to show this is a group?
+            Presumably this is a finite group.
+            What is its order?
+        </p>
+    </statement>
+</example>
+<remark>
+    <p>
+        Let <m>n=5</m>, so that <m>X_{n}=\{1,2,3,4,5\}</m>.
+        As a set, we have that <m>S_{n}</m> is all the bijections from
+        <m>\{1,2,3,4,5\}</m> to <m>\{1,2,3,4,5\}</m>.
+        We can think of these as the ways to rearrange five things.
+        For instance, the function defined by <m>\sigma(1)=5</m>,
+        <m>\sigma(2)=3</m>, <m>\sigma(3)=4</m>, <m>\sigma(4)=2</m>, and
+        <m>\sigma(5)=1</m> is such a bijection.
+        Here are two different ways to write this function down in compact
+        notation:
+        <md alignment="align">
+            <mrow>\text{\emph{two-line notation:}}&amp;\qquad\left(\begin{array}{ccccc}1 &amp; 2 &amp; 3 &amp; 4 &amp; 5\\5 &amp; 3 &amp; 4 &amp; 2 &amp; 1\end{array}\right)</mrow>
+            <mrow>\text{\emph{cycle notation:}}&amp;\qquad (15)(234)</mrow>
+        </md>
+        In two-line notation, we list the elements of <m>X_{n}</m> in order
+        along the top line, and their images on the second line.
+        In cycle notation, we list the cycles in parentheses in the order that
+        the elements cycle through.
+        The <m>(15)</m> portion tells us about the cycle where <m>1</m> gets
+        mapped to <m>5</m> and <m>5</m> gets mapped back to <m>1</m>.
+        The <m>(234)</m> portion tells us about the other cycle: <m>2</m> gets
+        mapped to <m>3</m>, <m>3</m> gets mapped to <m>4</m> and <m>4</m> gets
+        mapped back to <m>2</m>.
+    </p>
+</remark>
+
+<figure xml:id="eg-quaterniongroup">
+  <caption>Quaternion diagram needs fixing</caption>
+  <image>
+        <!-- <latex-image> -->
+         <!-- \begin{tikzpicture} -->
+      <!-- \node at (0,1) {$\mathbf{i}$}; -->
+      <!-- \node at (0.866,-0.5) {$\mathbf{j}$};
+      \node at (-0.866,-0.5) {$\mathbf{k}$}; 
+      \draw [-, ultra thick] (0.1,1) to [out=0, in=70] (1,-0.3);
+      \draw [-, ultra thick] (0.8,-0.7) to [out=240, in=300] (-0.8,-0.7);
+      \draw [-, ultra thick] (-1,-0.3) to [out=110, in=180] (-0.1,1); -->
+      <!-- \end{tikzpicture} -->
+        <!-- </latex-image> -->
+    </image>
+</figure>
+
+<example xml:id="eg-dihedralgroup">
+    <statement>
+        <p>
+            The <alert>dihedral group</alert> of a regular <m>n</m>-gon is the
+            group of symmetries of that <m>n</m>-gon and denoted <m>D_{n}</m>
+            (although some texts denote this by <m>D_{2n}</m> as it is a finite
+            group of order
+            <m>2n</m>).<fn>Note that this group is a subset of the <alert>symmetric group</alert>, and so we want to call it a <em>subgroup</em>. More on that soon!</fn>
+        </p>
+    </statement>
+</example>
+
+<exercises xml:id="exercises-groups">
+<exercise number="11.A">
+    <statement>
+        <p>
+                    Complete the missing parts above.
+                    They're listed below to help you out!
+                    <ol>
+                        <li>
+                            <p>
+                                In <xref ref="eg-symmetricgroup"/>, we claimed that <m>S_{n}</m>
+                                is a finite group for all <m>n\in\N</m>.
+                                To complete the proof of this, we need to show that the claimed
+                                operation is actually an operation (i.e.
+                                the composition of two bijections is again a bijection), that
+                                the operation is associative, that the group has an identity
+                                element, that every element has an inverse, and we need to
+                                determine the order of <m>S_{n}</m>.
+                                For the first two parts here, do as much as <alert>you</alert>
+                                <fn>You may need more or less than other students and that's okay.</fn>
+                                need to do, and no more.
+                                For the third part, you should find the identity element in the
+                                group, and explain why it is an identity.
+                                For the fourth part, you should find the inverse of an arbitrary
+                                element and show it is indeed the correct inverse.
+                                For the fifth part, you should identify the order of
+                                <m>S_{n}</m> and give an explanation for your answer; however, a
+                                formal proof is not required for any of these parts.
+                            </p>
+                        </li>
+        
+                        <li>
+                            <p>
+                                In <xref ref="eg-quaterniongroup"/>, we described the Quaternion
+                                group, <m>Q_{8}</m>.
+                                Write out the Cayley table for this
+                                group.<fn>We first saw Cayley tables way back in <xref ref="ex-operationsexamples"/>.</fn>
+                                Explain how the Cayley table shows that the claimed operation is
+                                an operation, that the group indeed has an identity, that every
+                                element has an inverse, and the operation is not
+                                commutative.<fn>While the table cannot (easily) show that the operation is associative, our description was that this is a group, so you'll need to use associativity to fill in the table.</fn>
+                            </p>
+                        </li>
+        
+                        <li>
+                            <p>
+                                In <xref ref="eg-dihedralgroup"/>, we only sort of described the
+                                dihedral group.
+                                In this exercise, you'll work explicitly with <m>D_{4}</m>.
+                                Draw and cut out a square of paper.
+                                Label each corner (on one side of the paper) with a unique
+                                symbol.
+                                On the other side of the paper, label the corners with the same
+                                symbols (peeking over the corner should show the same symbol on
+                                both sides in any given corner).
+                                Your goal is to find all of the ways to pick up your square and
+                                put it back down in the same place (with the symbols now in
+                                different places).
+                                For instance, you could reflect the square about a vertical line
+                                (perhaps denoted <m>f</m>) or rotate <m>90^{\circ}</m>
+                                counter-clockwise (perhaps denoted <m>r</m>).
+                                Can you describe all of the ways to do this as repeated
+                                iterations of <m>r</m> and <m>f</m>?
+                                Which are the same?
+                                For instance, it seems that <m>frf=r^{3}</m>.
+                                Your goal should be to describe the group with a list of
+                                elements and a short list of relationships (similar to what I
+                                gave you for the description of <m>Q_{8}</m>).
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+    </statement>
+</exercise>
+<exercise number="11.B" xml:id="ex-gpegs">
+    <statement>
+        <p>
+                    Here are some (non-)examples of groups.
+                    Show that each is a group (or is not a group).
+                    Remember that to show a set is not a group, we need a single (explicit)
+                    counterexample of a property that fails.
+                    If it is a group, is it abelian?
+                    Is it a finite group?
+                    If it is finite, what is the order of the group?
+                    <ol>
+                        <li>
+                            <p>
+                                The set of <m>n\times n</m> matrices with entries in <m>\R</m>
+                                with nonzero determinant under the operation of matrix
+                                multiplication.
+                            </p>
+                        </li>
+        
+                        <li>
+                            <p>
+                                The operation in the Cayley table below:
+                            </p>
+        
+                            <blockquote>
+                                <tabular>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center" right="minor"/>
+                                    <col halign="center"/>
+                                    <row bottom="minor">
+                                        <cell><m>\star</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>d</m></cell>
+                                    </row>
+        
+                                    <row bottom="minor">
+                                        <cell><m>e</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>d</m></cell>
+                                    </row>
+        
+                                    <row bottom="minor">
+                                        <cell><m>a</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>a</m></cell>
+                                    </row>
+        
+                                    <row bottom="minor">
+                                        <cell><m>b</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>b</m></cell>
+                                    </row>
+        
+                                    <row bottom="minor">
+                                        <cell><m>c</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>e</m></cell>
+                                        <cell><m>c</m></cell>
+                                    </row>
+        
+                                    <row>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>d</m></cell>
+                                        <cell><m>a</m></cell>
+                                        <cell><m>b</m></cell>
+                                        <cell><m>c</m></cell>
+                                        <cell><m>e</m></cell>
+                                    </row>
+                                </tabular>
+                            </blockquote>
+                        </li>
+        
+                        <li>
+                            <p>
+                                The set of <q>words</q> in the alphabet
+                                <m>\{e,x,y,x^{-1},y^{-1}\}</m> with the rule that
+                                <m>xx^{-1}=x^{-1}x=e</m>, <m>yy^{-1}=y^{-1}y=e</m>, and <m>e</m>
+                                acts as the identity.
+                                The operation on these words is concatenation, which is a fancy
+                                way to say <q>sticking together,</q> for example
+                                <m>(yxy)\ast (y^{-1}xy^{-1})=yxyy^{-1}xy^{-1}</m>, which is also
+                                equal to <m>yxexy^{-1}=yxxy^{-1}</m>, or <m>yx^{2}y^{-1}</m> for
+                                short.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+    </statement>
+</exercise>
+<exercise number="11.C">
+    <statement>
+        <p>
+                    This problem has two (unrelated, except that they're both about groups)
+                    parts:
+                    <ol>
+                        <li>
+                            <p>
+                                Let <m>G</m> be a group written multiplicatively and
+                                <m>g,h\in G</m>.
+                                Show that <m>(gh)^{-1}=h^{-1}g^{-1}</m>, i.e.
+                                <em> <q>the inverse of a product is the product of the inverses (in the other order)</q> </em>.
+                            </p>
+                        </li>
+        
+                        <li>
+                            <p>
+                                Let <m>G</m> be a finite group.
+                                Show that in every row and column of the Cayley table for
+                                <m>G</m>, each element of <m>G</m> must appear exactly once.
+                            </p>
+                        </li>
+                    </ol>
+                </p>
+    </statement>
+</exercise>
+<exercise number="11.D">
+    <statement>
+        <p>
+                    Let <m>G=\{e,a,b,c\}</m>.
+                    Find both operations on <m>G</m> that make <m>G</m> a group.
+                    It may help to start with a blank Cayley table, fill in what you must have,
+                    and figure out which of the remaining choices you can and cannot make.
+                </p>
+    </statement>
+</exercise>
+<exercise number="11.E">
+    <statement>
+        <p>
+                    So far, we know of two groups of order <m>6</m>, namely <m>\Z/6\Z</m> under
+                    addition, and <m>S_{3}</m>.
+                    Prove that these are the only two groups of order <m>6</m>.
+                </p>
+    </statement>
+</exercise>
+
+</exercises>
+
+
 </chapter>

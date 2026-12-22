@@ -252,8 +252,8 @@
       <p>
                 Complete the missing parts above.
                 They're listed below to help you out!
-                <ol xml:id="ex-quotientringsbasics">
-                    <li>
+                <ol>
+                    <li xml:id="ex-quotientringsbasics">
                         <p>
                             Show the remaining parts of <xref ref="thm-quotientrings"/>:
                             Both operations are associative, addition is commutative, and
@@ -261,7 +261,7 @@
                         </p>
                     </li>
       
-                    <li>
+                    <li xml:id="ex-polyringisomclx">
                         <p>
                             Explain why a generic coset representative of
                             <m>\R[X]/(X^{2}+1)</m> has the form <m>a+bX+I</m> where
